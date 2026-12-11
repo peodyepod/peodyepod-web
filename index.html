@@ -1,0 +1,2070 @@
+<!DOCTYPE html>
+<html lang="id" data-theme-mode="split" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>peodyepod — portofolio</title>
+  <meta name="description"
+    content="Feodi Iswha Widi (@peodyepod) — Mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta & Amateur Radio Enthusiast." />
+
+  <!-- Google Fonts: Plus Jakarta Sans & IBM Plex Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+          },
+          colors: {
+            alabaster: '#F5F4F0',
+            ink: '#111211',
+            slateMuted: '#686966',
+            hairlineLight: '#DCDAD3',
+            charcoal: '#0D0E0D',
+            charcoalSurface: '#141615',
+            offwhite: '#F3F2EE',
+            grayMuted: '#8A8C88',
+            hairlineDark: '#232523',
+            violetAccent: '#9D5CFF',
+            violetBright: '#A855F7',
+            liveGreen: '#22C55E',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* ========================================================================
+       DESIGN TOKENS & ADAPTIVE SURFACE THEMING (SPLIT / DARK / LIGHT)
+       ======================================================================== */
+    :root {
+      --accent: #9D5CFF;
+      --accent-hover: #A855F7;
+      --green: #22C55E;
+
+      /* Light Surface Tokens */
+      --l-bg: #F5F4F0;
+      --l-surface: #ECEAE4;
+      --l-ink: #111211;
+      --l-muted: #686966;
+      --l-border: #DCDAD3;
+
+      /* Dark Surface Tokens */
+      --d-bg: #0D0E0D;
+      --d-surface: #141615;
+      --d-ink: #F3F2EE;
+      --d-muted: #8A8C88;
+      --d-border: #232523;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--d-bg);
+      color: var(--d-ink);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Editorial Display Heading Typography (-0.04em tracking, 0.94 line-height) */
+    .display-hero {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.045em;
+      line-height: 0.92;
+    }
+
+    .display-section {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 800;
+      letter-spacing: -0.038em;
+      line-height: 0.96;
+    }
+
+    .mono-label {
+      font-family: 'IBM Plex Mono', monospace;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* Surface Theme Classes */
+    .surface-light {
+      background-color: var(--l-bg);
+      color: var(--l-ink);
+      border-color: var(--l-border);
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .surface-light .text-muted {
+      color: var(--l-muted);
+    }
+
+    .surface-light .border-hairline {
+      border-color: var(--l-border);
+    }
+
+    .surface-light .card-panel {
+      background-color: var(--l-surface);
+      border-color: var(--l-border);
+    }
+
+    .surface-dark {
+      background-color: var(--d-bg);
+      color: var(--d-ink);
+      border-color: var(--d-border);
+      transition: background-color 0.35s ease, color 0.35s ease, border-color 0.35s ease;
+    }
+
+    .surface-dark .text-muted {
+      color: var(--d-muted);
+    }
+
+    .surface-dark .border-hairline {
+      border-color: var(--d-border);
+    }
+
+    .surface-dark .card-panel {
+      background-color: var(--d-surface);
+      border-color: var(--d-border);
+    }
+
+    /* Global Mode Overrides: DARK mode converts light sections to dark; LIGHT mode converts dark sections to light */
+    html[data-theme-mode="dark"] .surface-light {
+      background-color: var(--d-bg);
+      color: var(--d-ink);
+      border-color: var(--d-border);
+    }
+
+    html[data-theme-mode="dark"] .surface-light .text-muted {
+      color: var(--d-muted);
+    }
+
+    html[data-theme-mode="dark"] .surface-light .border-hairline {
+      border-color: var(--d-border);
+    }
+
+    html[data-theme-mode="dark"] .surface-light .card-panel {
+      background-color: var(--d-surface);
+      border-color: var(--d-border);
+    }
+
+    html[data-theme-mode="light"] .surface-dark {
+      background-color: var(--l-bg);
+      color: var(--l-ink);
+      border-color: var(--l-border);
+    }
+
+    html[data-theme-mode="light"] .surface-dark .text-muted {
+      color: var(--l-muted);
+    }
+
+    html[data-theme-mode="light"] .surface-dark .border-hairline {
+      border-color: var(--l-border);
+    }
+
+    html[data-theme-mode="light"] .surface-dark .card-panel {
+      background-color: var(--l-surface);
+      border-color: var(--l-border);
+    }
+
+    /* ========================================================================
+       HERO INTERACTIVE MOUSE-TRACKING SPLIT ARCHITECTURE (SEGAN.ME STYLE)
+       ======================================================================== */
+    #heroSection {
+      --split-x: 50%;
+      position: relative;
+      overflow: hidden;
+      min-height: calc(100vh - 3rem);
+    }
+
+    .hero-layer-base {
+      background-color: #F3F0E8;
+      color: #111312;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-layer-overlay {
+      background-color: #0C0E0D;
+      color: #F3F0E8;
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      clip-path: inset(0 0 0 var(--split-x, 50%));
+      will-change: clip-path;
+      pointer-events: auto;
+    }
+
+    .hero-split-divider {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: var(--split-x, 50%);
+      transform: translateX(-50%);
+      width: 28px;
+      z-index: 30;
+      pointer-events: none;
+      will-change: left;
+    }
+
+    /* Pill Buttons */
+    .btn-violet {
+      background-color: var(--accent);
+      color: #0D0E0D;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-violet:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgba(157, 92, 255, 0.28);
+    }
+
+    /* Pulsing Live Dot */
+    @keyframes pulseDot {
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.45;
+        transform: scale(0.85);
+      }
+    }
+
+    .live-pulse {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0D0E0D;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2D302E;
+      border-radius: 9999px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #9D5CFF;
+    }
+  </style>
+</head>
+
+<body class="antialiased selection:bg-[#9D5CFF] selection:text-[#0D0E0D]">
+
+  <!-- ========================================================================
+       1. PIXEL DOT-MATRIX WAVE PRELOADER (INTRO OVERLAY)
+       ======================================================================== -->
+  <div id="preloader"
+    class="fixed inset-0 z-50 bg-[#090A09] flex flex-col items-center justify-center transition-opacity duration-500">
+    <canvas id="preloaderCanvas" class="w-full max-w-2xl h-44 px-4"></canvas>
+    <div class="mt-4 flex items-center gap-4 font-mono text-[11px] tracking-widest text-[#8A8C88] uppercase">
+      <span id="preloaderStatus">INIT RF TELEMETRY · 145.825 MHZ</span>
+      <span>•</span>
+      <button id="skipPreloaderBtn" type="button"
+        class="text-[#F3F2EE] hover:text-[#9D5CFF] underline underline-offset-4 cursor-pointer">
+        SKIP [ESC]
+      </button>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       2. STICKY TELEMETRY NAVBAR
+       ======================================================================== -->
+  <header class="sticky top-0 z-40 surface-light border-b border-hairline backdrop-blur-md">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-12 flex items-center justify-between gap-3">
+
+      <!-- Left: Pixel Wave Logo + Wordmark + Monospace Links -->
+      <div class="flex items-center gap-6">
+        <a href="#top" class="flex items-center gap-2.5 group">
+          <!-- Mini Pixel Sine Wave SVG -->
+          <svg class="w-5 h-3.5 text-current group-hover:text-[#9D5CFF] transition-colors" viewBox="0 0 20 12"
+            fill="currentColor" aria-hidden="true">
+            <rect x="0" y="6" width="2" height="2" />
+            <rect x="2" y="4" width="2" height="2" />
+            <rect x="4" y="2" width="2" height="2" />
+            <rect x="6" y="2" width="2" height="2" />
+            <rect x="8" y="4" width="2" height="2" />
+            <rect x="10" y="6" width="2" height="2" />
+            <rect x="12" y="8" width="2" height="2" />
+            <rect x="14" y="8" width="2" height="2" />
+            <rect x="16" y="6" width="2" height="2" />
+            <rect x="18" y="4" width="2" height="2" />
+          </svg>
+          <span class="font-bold tracking-tight text-sm sm:text-base">peodyepod</span>
+        </a>
+
+        <nav aria-label="Primary Navigation"
+          class="hidden md:flex items-center gap-5 font-mono text-[11px] tracking-widest uppercase text-muted">
+          <a href="#work" class="hover:text-[#9D5CFF] transition-colors">WORK</a>
+          <a href="#labs" class="hover:text-[#9D5CFF] transition-colors">LABS</a>
+          <a href="#about" class="hover:text-[#9D5CFF] transition-colors">ABOUT</a>
+          <a href="#logbook" class="hover:text-[#9D5CFF] transition-colors">LOGBOOK</a>
+        </nav>
+      </div>
+
+      <!-- Right: Search Command Trigger, Live WIB Clock, ON AIR Status & Theme Switcher -->
+      <div class="flex items-center gap-3 sm:gap-5 font-mono text-[11px] tracking-wider uppercase">
+        <!-- Search Button -->
+        <button id="openSearchBtn" type="button"
+          class="inline-flex items-center gap-1.5 text-muted hover:text-[#9D5CFF] transition-colors cursor-pointer"
+          title="Search frequencies, builds & logs (Ctrl+K)">
+          <span>SEARCH</span>
+          <kbd class="hidden sm:inline-block px-1.5 py-0.5 text-[10px] border border-hairline rounded">⌘K</kbd>
+        </button>
+
+        <!-- Live Surakarta WIB Clock (UTC+7) -->
+        <span id="navClock" class="hidden sm:inline-block text-muted tabular-nums">23:28</span>
+
+        <!-- Green Live Dot + ON AIR -->
+        <div class="hidden lg:inline-flex items-center gap-2 text-muted">
+          <span class="w-2 h-2 rounded-full bg-[#22C55E] live-pulse"></span>
+          <span>ON AIR</span>
+        </div>
+
+        <!-- Theme Switcher: SPLIT / DARK / LIGHT -->
+        <div role="group" aria-label="Theme Switcher"
+          class="inline-flex items-center border border-hairline rounded-md overflow-hidden text-[10px]">
+          <button type="button" data-mode="split"
+            class="theme-btn px-2 py-1 font-semibold bg-[#9D5CFF] text-[#0D0E0D] transition-colors cursor-pointer">SPLIT</button>
+          <button type="button" data-mode="dark"
+            class="theme-btn px-2 py-1 text-muted hover:text-current transition-colors cursor-pointer">DARK</button>
+          <button type="button" data-mode="light"
+            class="theme-btn px-2 py-1 text-muted hover:text-current transition-colors cursor-pointer">LIGHT</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ======================================================================
+         3. HERO SECTION (REAL-TIME MOUSE & TOUCH TRACKING SPLIT VIEW)
+         ====================================================================== -->
+    <section id="heroSection" class="border-b border-[#232523] select-none">
+
+      <!-- ====================================================================
+           LAYER 1 (BASE): LIGHT EDITORIAL CREAM (#F3F0E8)
+           ==================================================================== -->
+      <div class="hero-layer-base min-h-[calc(100vh-3rem)] flex flex-col justify-between">
+        <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-8 sm:pt-12 pb-10">
+          <!-- Top Eyebrow + Live Split Readout -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-widest uppercase text-[#686966] mb-7 sm:mb-10">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#111312]"></span>
+              <span>SURAKARTA, INDONESIA</span>
+              <span class="opacity-50">UTC+7</span>
+              <span class="hidden sm:inline opacity-50">•</span>
+              <span class="hidden sm:inline">PEODYEPOD.MY.ID</span>
+            </div>
+            <div
+              class="split-readout px-2.5 py-1 rounded border border-[#DCDAD3] bg-[#EAE6DC] text-[#111312] text-[10px]">
+              LIGHT // 50% &nbsp;·&nbsp; DARK // 50%
+            </div>
+          </div>
+
+          <!-- Light Base Giant Headline -->
+          <h1 class="display-hero text-[clamp(3.3rem,9.2vw,8.6rem)] text-[#111312]">
+            Feodi Iswha<br />Widi<span class="text-[#9D5CFF]">.</span>
+          </h1>
+
+          <!-- Light Base Bio -->
+          <div class="mt-7 sm:mt-9 max-w-lg">
+            <p class="text-base sm:text-lg leading-relaxed text-[#4E504D] font-normal">
+              Mahasiswa Teknik Informatika UMS &amp; <strong class="font-semibold text-[#111312]">amateur radio
+                enthusiast</strong> — membangun perangkat lunak, antena, dan eksperimen sinyal RF.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Feature Grid (Left Card Active on Light Base) -->
+        <div class="max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-2 border-t border-[#DCDAD3]">
+          <div
+            class="p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-[#DCDAD3] flex flex-col justify-between bg-[#F3F0E8]">
+            <div>
+              <p class="mono-label text-[11px] text-[#686966] mb-4">01 / RF &amp; ANTENNA LAB</p>
+              <h2 class="display-section text-2xl sm:text-4xl max-w-md text-[#111312]">
+                Satelit LAPAN-IO86, SSTV Decode &amp; Antena.
+              </h2>
+              <p class="text-sm sm:text-base text-[#595B57] leading-relaxed mt-3.5 max-w-md">
+                Penerimaan lintasan satelit radio amatir dan dekode citra SSTV langsung menggunakan HT dengan antena
+                pengarah Yagi serta antena Flowerpot VHF/UHF.
+              </p>
+              <div
+                class="mt-6 pt-4 border-t border-[#DCDAD3] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#111312]">
+                <span class="text-[#686966]">SETUP</span>
+                <span>LAPAN-IO86 · SSTV · YAGI · FLOWERPOT · REPEATER</span>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <a href="#signals" class="btn-violet inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm">
+                <span>Buka Konsol RF</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#work" class="mono-label text-[11px] text-[#686966] hover:text-[#111312] transition-colors">
+                GESER KURSOR UNTUK DARK LAB ↔
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Placeholder on Light Layer (Revealed when SPLIT = 100% LIGHT) -->
+          <div class="p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#ECE8DF]">
+            <div>
+              <p class="mono-label text-[11px] text-[#686966] mb-4">02 / FIRMWARE &amp; DIGITAL RX</p>
+              <h2 class="display-section text-2xl sm:text-4xl max-w-md text-[#111312]">
+                Quansheng UV-K5 &amp; Mode Digital.
+              </h2>
+              <p class="text-sm sm:text-base text-[#595B57] leading-relaxed mt-3.5 max-w-md">
+                Modifikasi firmware F4HWN, IJV Radio, dan Dondji, pemrosesan sinyal APRS, P25, TETRA, serta penerimaan
+                data pesawat ACARS RX.
+              </p>
+              <div
+                class="mt-6 pt-4 border-t border-[#DCDAD3] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#111312]">
+                <span class="text-[#686966]">MODES</span>
+                <span>F4HWN · IJV · DONDJI · APRS · P25 · TETRA · ACARS</span>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <a href="#workbench"
+                class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111312] text-[#F3F0E8] hover:bg-[#9D5CFF] hover:text-[#0C0E0D] text-xs sm:text-sm font-semibold transition-colors">
+                <span>Cek Workbench</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           LAYER 2 (OVERLAY): DARK TRANSCEIVER CHARCOAL (#0C0E0D)
+           ==================================================================== -->
+      <div class="hero-layer-overlay min-h-[calc(100vh-3rem)] flex flex-col justify-between">
+        <!-- Subtle Animated ASCII/Halftone Matrix Canvas on Dark Overlay -->
+        <canvas id="heroMatrixCanvas" class="absolute inset-0 w-full h-full opacity-40 pointer-events-none"></canvas>
+
+        <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-8 sm:pt-12 pb-10">
+          <!-- Top Eyebrow + Live Split Readout -->
+          <div
+            class="flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-widest uppercase text-[#8A8C88] mb-7 sm:mb-10">
+            <div class="flex items-center gap-3">
+              <span class="w-1.5 h-1.5 rounded-full bg-[#9D5CFF]"></span>
+              <span>QTH: OI52 · SURAKARTA</span>
+              <span class="opacity-50">145.825 MHZ</span>
+              <span class="hidden sm:inline opacity-50">•</span>
+              <span class="hidden sm:inline text-[#F3F2EE]">@PEODYEPOD</span>
+            </div>
+            <div
+              class="split-readout px-2.5 py-1 rounded border border-[#232523] bg-[#141615] text-[#F3F2EE] text-[10px]">
+              LIGHT // 50% &nbsp;·&nbsp; DARK // 50%
+            </div>
+          </div>
+
+          <!-- Dark Overlay Alternate Giant Headline -->
+          <h2 aria-hidden="true" class="display-hero text-[clamp(3.3rem,9.2vw,8.6rem)] text-[#F3F2EE]">
+            Peodyepod<br />RF Lab<span class="text-[#F59E0B]">.</span>
+          </h2>
+
+          <!-- Dark Overlay Subheadline -->
+          <div class="mt-7 sm:mt-9 max-w-lg">
+            <p class="text-base sm:text-lg leading-relaxed text-[#9C9E9A] font-normal">
+              Eksplorasi spektrum VHF/UHF, modifikasi firmware HT Quansheng UV-K5, dekode telemetri pesawat ACARS, dan
+              sistem komunikasi darurat.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Feature Grid (Right Card Highlighted on Dark Overlay) -->
+        <div
+          class="relative z-10 max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-2 border-t border-[#232523]">
+          <!-- Left Card on Dark Overlay (Revealed when SPLIT = 0% DARK) -->
+          <div
+            class="p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-[#232523] flex flex-col justify-between bg-[#0C0E0D]/95">
+            <div>
+              <p class="mono-label text-[11px] text-[#8A8C88] mb-4">01 / RF &amp; ANTENNA LAB</p>
+              <h3 class="display-section text-2xl sm:text-4xl max-w-md text-[#F3F2EE]">
+                Satelit LAPAN-IO86, SSTV Decode &amp; Antena.
+              </h3>
+              <p class="text-sm sm:text-base text-[#8A8C88] leading-relaxed mt-3.5 max-w-md">
+                Penerimaan lintasan satelit radio amatir dan dekode citra SSTV langsung menggunakan HT dengan antena
+                pengarah Yagi serta antena Flowerpot VHF/UHF.
+              </p>
+              <div
+                class="mt-6 pt-4 border-t border-[#232523] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#F3F2EE]">
+                <span class="text-[#F59E0B]">SETUP</span>
+                <span>LAPAN-IO86 · SSTV · YAGI · FLOWERPOT · REPEATER</span>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <a href="#signals" class="btn-violet inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm">
+                <span>Buka Konsol RF</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Card on Dark Overlay (Primary Right Half View) -->
+          <div class="p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#111312]/95">
+            <div>
+              <p class="mono-label text-[11px] text-[#F59E0B] mb-4">02 / FIRMWARE &amp; DIGITAL RX</p>
+              <h3 class="display-section text-2xl sm:text-4xl max-w-md text-[#F3F2EE]">
+                Quansheng UV-K5 &amp; Mode Digital.
+              </h3>
+              <p class="text-sm sm:text-base text-[#8A8C88] leading-relaxed mt-3.5 max-w-md">
+                Modifikasi firmware <span class="text-[#F3F2EE]">F4HWN, IJV Radio, Dondji</span>, pemrosesan sinyal
+                <span class="text-[#F3F2EE]">APRS, P25, TETRA</span>, serta penerimaan data pesawat <span
+                  class="text-[#F3F2EE]">ACARS RX</span>.
+              </p>
+              <div
+                class="mt-6 pt-4 border-t border-[#232523] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#F3F2EE]">
+                <span class="text-[#9D5CFF]">MODES</span>
+                <span>F4HWN · IJV · DONDJI · APRS · P25 · TETRA · ACARS</span>
+              </div>
+            </div>
+            <div class="mt-7 flex flex-wrap items-center gap-5">
+              <a href="#workbench" class="btn-violet inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm">
+                <span>Inspect Hardware</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="#about" class="mono-label text-[11px] text-[#8A8C88] hover:text-[#F3F2EE] transition-colors">
+                SEE THE SETUP ↓
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ====================================================================
+           DYNAMIC PIXEL-MATRIX / DITHERED BLOCK EDGE DIVIDER
+           ==================================================================== -->
+      <div class="hero-split-divider" aria-hidden="true">
+        <canvas id="splitEdgeCanvas" class="w-full h-full block"></canvas>
+      </div>
+
+    </section>
+
+    <!-- ======================================================================
+         4. SECTION 01 — FULL DARK SECTION WITH 3D ASCII TOPOGRAPHICAL WAVE
+         ====================================================================== -->
+    <section id="workbench" class="surface-dark border-b border-hairline">
+      <!-- Full-width Real-time 3D Topographical ASCII/Pixel Wave Canvas -->
+      <div class="w-full h-56 sm:h-72 lg:h-80 border-b border-hairline relative overflow-hidden bg-[#090A09]">
+        <canvas id="topoWaveCanvas" class="w-full h-full block"></canvas>
+        <div
+          class="absolute bottom-3 right-4 font-mono text-[10px] tracking-widest uppercase text-[#8A8C88] bg-[#0D0E0D]/80 px-2.5 py-1 rounded border border-[#232523]">
+          FFT WATERFALL · 144.000 — 438.000 MHZ
+        </div>
+      </div>
+
+      <!-- Workbench Details -->
+      <div class="max-w-[1440px] mx-auto px-5 sm:px-10 py-14 sm:py-20">
+        <p class="mono-label text-[11px] text-muted mb-4">
+          <span class="text-[#9D5CFF] font-semibold">01</span> &nbsp;—&nbsp; NOW OPERATING · 2026
+        </p>
+
+        <h2 class="display-section text-4xl sm:text-6xl lg:text-7xl">
+          UV-K5 RF Workbench
+        </h2>
+        <p class="text-lg sm:text-2xl text-muted mt-2 font-normal">
+          Open-source firmware &amp; field telemetry
+        </p>
+
+        <!-- Monospace Bullet Specs -->
+        <div
+          class="mt-8 grid grid-cols-1 md:grid-cols-2 gap-y-3 gap-x-10 max-w-3xl font-mono text-[11px] sm:text-xs tracking-wider uppercase text-muted">
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#9D5CFF]"></span>
+            <span>F4HWN, IJV RADIO &amp; DONDJI FIRMWARE</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#9D5CFF]"></span>
+            <span>SPECTRUM &amp; WATERFALL ANALYSIS</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#9D5CFF]"></span>
+            <span>EMERGENCY VHF/UHF REPEATER RELAY</span>
+          </div>
+          <div class="flex items-center gap-2.5">
+            <span class="w-1.5 h-1.5 rounded-full bg-[#9D5CFF]"></span>
+            <span>FM TRANSMITTER TUNING</span>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="mt-9 flex flex-wrap items-center gap-3.5">
+          <a href="https://peodyepod.my.id" target="_blank" rel="noopener noreferrer"
+            class="btn-violet inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-mono">
+            <span>peodyepod.my.id</span>
+            <span aria-hidden="true">↗</span>
+          </a>
+          <a href="#logbook"
+            class="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-hairline card-panel hover:border-[#9D5CFF] text-xs sm:text-sm font-medium transition-colors">
+            <span>Field Notes</span>
+            <span aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. SECTION 02 — INTERACTIVE RF SIGNALS CONSOLE
+         ====================================================================== -->
+    <section id="signals" class="surface-dark border-b border-hairline py-16 sm:py-24 px-5 sm:px-10">
+      <div class="max-w-[1440px] mx-auto">
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="mono-label text-[11px] text-muted mb-4">
+              <span class="text-[#9D5CFF] font-semibold">02</span> &nbsp;—&nbsp; SIGNALS · RX
+            </p>
+            <h2 class="display-section text-4xl sm:text-6xl">
+              The signals pulled from thin air.
+            </h2>
+            <p class="text-sm sm:text-base text-muted mt-3 max-w-xl">
+              Decoded directly via HT, directional Yagi antenna, and SDR pipelines.
+            </p>
+          </div>
+          <a href="#work" class="mono-label text-[11px] text-muted hover:text-[#9D5CFF] transition-colors shrink-0">
+            ALL MODES →
+          </a>
+        </div>
+
+        <!-- Interactive 2-Column Dark Telemetry Console Panel -->
+        <div class="card-panel border border-hairline rounded-xl overflow-hidden">
+          <!-- Mode Selector Tabs Bar -->
+          <div id="signalTabs" class="flex flex-wrap border-b border-hairline bg-[#090A09]/40">
+            <button type="button" data-freq="sstv"
+              class="signal-tab px-4 py-3 font-mono text-[11px] tracking-wider uppercase border-r border-hairline bg-[#9D5CFF] text-[#0D0E0D] font-semibold transition-colors cursor-pointer">
+              145.825 MHz · LAPAN-IO86 SSTV
+            </button>
+            <button type="button" data-freq="acars"
+              class="signal-tab px-4 py-3 font-mono text-[11px] tracking-wider uppercase border-r border-hairline text-muted hover:text-current transition-colors cursor-pointer">
+              131.550 MHz · ACARS RX
+            </button>
+            <button type="button" data-freq="aprs"
+              class="signal-tab px-4 py-3 font-mono text-[11px] tracking-wider uppercase border-r border-hairline text-muted hover:text-current transition-colors cursor-pointer">
+              144.390 MHz · APRS
+            </button>
+            <button type="button" data-freq="digital"
+              class="signal-tab px-4 py-3 font-mono text-[11px] tracking-wider uppercase text-muted hover:text-current transition-colors cursor-pointer">
+              412.020 MHz · P25 / TETRA
+            </button>
+          </div>
+
+          <!-- Console Body: Left Live Packet Decoder + Waterfall | Right 3D Azimuth Polar Plot -->
+          <div class="grid grid-cols-1 lg:grid-cols-12">
+            <!-- Left 7 Cols: Live Telemetry Output & ASCII Waterfall -->
+            <div
+              class="lg:col-span-7 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between gap-5">
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
+                  <span id="consoleModeTitle" class="text-[#9D5CFF] font-semibold">MODE: SSTV ROBOT36 · DOWNLINK
+                    RX</span>
+                  <span id="consoleSignalMeta">SNR: +18.4 dB · DOPPLER: -1.2 kHz</span>
+                </div>
+
+                <!-- Live Decoded Frame Terminal -->
+                <pre id="consoleOutput"
+                  class="font-mono text-xs leading-relaxed p-4 rounded-lg bg-[#090A09] text-[#F3F2EE] border border-[#232523] overflow-x-auto whitespace-pre-wrap"></pre>
+              </div>
+
+              <!-- Real-time ASCII Waterfall Canvas -->
+              <div>
+                <div class="flex items-center justify-between font-mono text-[10px] text-muted uppercase mb-1.5">
+                  <span>BASEBAND AUDIO WATERFALL</span>
+                  <span>2400 HZ BANDWIDTH</span>
+                </div>
+                <canvas id="waterfallCanvas"
+                  class="w-full h-24 rounded-lg bg-[#090A09] border border-[#232523] block"></canvas>
+              </div>
+            </div>
+
+            <!-- Right 5 Cols: Animated Dotted 3D Wireframe Sphere & Yagi Azimuth Polar Plot -->
+            <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col items-center justify-between bg-[#090A09]/30">
+              <div
+                class="w-full flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted">
+                <span>YAGI AZIMUTH / ORBITAL PLOT</span>
+                <span id="polarBearing" class="text-[#9D5CFF]">AZ 214° · EL 48°</span>
+              </div>
+
+              <canvas id="polarCanvas" class="w-full max-w-[280px] h-60 my-2"></canvas>
+
+              <div
+                class="w-full flex items-center justify-between font-mono text-[10px] text-muted border-t border-hairline pt-3">
+                <span>GRID: OI52 (SURAKARTA)</span>
+                <span>ANT: 5-EL YAGI VHF/UHF</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2-Column Feature Grid Below Console -->
+        <div class="mt-10 grid grid-cols-1 md:grid-cols-2 gap-8 pt-6">
+          <div class="border-t border-hairline pt-6">
+            <p class="mono-label text-[11px] text-muted mb-2">SATELLITE · SSTV · YAGI</p>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+              <button type="button" onclick="openBuildModal('sat-sstv')"
+                class="hover:text-[#9D5CFF] transition-colors text-left cursor-pointer">
+                LAPAN-IO86 &amp; SSTV RX →
+              </button>
+            </h3>
+            <p class="text-sm text-muted leading-relaxed mt-2.5 max-w-md">
+              Orbital pass tracking and slow-scan television image decoding using HT + directional Yagi.
+            </p>
+            <button type="button" onclick="openBuildModal('sat-sstv')"
+              class="btn-violet mt-5 inline-flex items-center gap-2 px-4 py-2 text-xs">
+              View Decode Specs
+            </button>
+          </div>
+
+          <div class="border-t border-hairline pt-6">
+            <p class="mono-label text-[11px] text-muted mb-2">AVIATION · AIRBAND RX</p>
+            <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
+              <button type="button" onclick="openBuildModal('acars-rx')"
+                class="hover:text-[#9D5CFF] transition-colors text-left cursor-pointer">
+                ACARS Live Airband RX →
+              </button>
+            </h3>
+            <p class="text-sm text-muted leading-relaxed mt-2.5 max-w-md">
+              Direct VHF reception and live decoding of aircraft telemetry &amp; position messages.
+            </p>
+            <button type="button" onclick="openBuildModal('acars-rx')"
+              class="mt-5 inline-flex items-center gap-2 px-4 py-2 rounded-full border border-hairline card-panel hover:border-[#9D5CFF] text-xs font-medium transition-colors cursor-pointer">
+              Inspect Packet Format →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         6. SECTION 03 — WARM LIGHT ALABASTER SECTION (#F5F4F0): FIELD WORK
+         ====================================================================== -->
+    <section id="work" class="surface-light border-b border-hairline py-16 sm:py-24 px-5 sm:px-10">
+      <div class="max-w-[1440px] mx-auto">
+        <!-- Section Heading -->
+        <p class="mono-label text-[11px] text-muted mb-4">
+          <span class="text-[#9D5CFF] font-semibold">03</span> &nbsp;—&nbsp; FIELD WORK · 04
+        </p>
+        <h2 class="display-section text-4xl sm:text-6xl lg:text-7xl max-w-3xl">
+          Projects built and tested on the air.
+        </h2>
+        <p class="text-base sm:text-lg text-muted mt-4 max-w-xl">
+          Each one a build: the frequency, the hardware setup, what was decoded or transmitted.
+        </p>
+
+        <!-- 2x2 Asymmetric Editorial Grid -->
+        <div id="fieldWorkGrid" class="mt-12 grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-12"></div>
+
+        <!-- Hairline-Separated 2-Column Profile & Spec Block (Matching Frame 00:23) -->
+        <div id="about"
+          class="mt-20 pt-14 border-t border-hairline grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <!-- Left Column: About & Collab -->
+          <div class="lg:col-span-5">
+            <p class="mono-label text-[11px] text-muted mb-4">ABOUT &amp; COLLAB</p>
+            <h3 class="display-section text-4xl sm:text-5xl">
+              Freq check or code collab.
+            </h3>
+            <p class="text-sm sm:text-base text-muted leading-relaxed mt-4 max-w-md">
+              Mahasiswa Teknik Informatika di Universitas Muhammadiyah Surakarta dan pegiat radio amatir. Tertarik pada
+              eksplorasi spektrum RF, firmware open-source transceiver, serta pengembangan perangkat lunak web.
+            </p>
+            <button type="button" onclick="openMessageModal()"
+              class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111211] text-[#F5F4F0] hover:bg-[#9D5CFF] hover:text-[#0D0E0D] text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
+              <span>Ping @peodyepod</span>
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+
+          <!-- Right Column: Crisp Bordered Spec Table -->
+          <div class="lg:col-span-7 border border-hairline rounded-lg overflow-hidden card-panel">
+            <!-- Row 1: 3 Columns (QTH, ACADEMIC, HANDLE) -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-hairline">
+              <div class="p-5 border-b sm:border-b-0 sm:border-r border-hairline">
+                <p class="mono-label text-[10px] text-muted mb-1.5">QTH</p>
+                <p class="text-sm font-semibold">Surakarta, ID (UTC+7)</p>
+              </div>
+              <div class="p-5 border-b sm:border-b-0 sm:border-r border-hairline">
+                <p class="mono-label text-[10px] text-muted mb-1.5">ACADEMIC</p>
+                <p class="text-sm font-semibold">Informatics · UMS</p>
+              </div>
+              <div class="p-5">
+                <p class="mono-label text-[10px] text-muted mb-1.5">HANDLE</p>
+                <p class="text-sm font-semibold font-mono">@peodyepod</p>
+              </div>
+            </div>
+
+            <!-- Row 2: CORE CAPABILITIES -->
+            <div class="p-5">
+              <p class="mono-label text-[10px] text-muted mb-2">CORE CAPABILITIES</p>
+              <p class="text-xs sm:text-sm leading-relaxed font-medium">
+                Quansheng UV-K5 Mods (F4HWN, IJV Radio, Dondji) · Emergency VHF/UHF Repeater · APRS / P25 / TETRA · FM
+                Transmitter · Flowerpot &amp; Yagi Antennas · ACARS RX · LAPAN-IO86 SSTV
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         7. SECTION 04 & 05 — DARK LABS & LOGBOOK SECTIONS (#0D0E0D)
+         ====================================================================== -->
+    <section id="labs" class="surface-dark border-b border-hairline py-16 sm:py-24 px-5 sm:px-10">
+      <div class="max-w-[1440px] mx-auto">
+        <!-- SECTION 04: LABS · 03 -->
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10">
+          <div>
+            <p class="mono-label text-[11px] text-muted mb-4">
+              <span class="text-[#9D5CFF] font-semibold">04</span> &nbsp;—&nbsp; LABS · 03
+            </p>
+            <h2 class="display-section text-4xl sm:text-6xl">
+              Hardware &amp; web experiments.
+            </h2>
+          </div>
+          <span class="mono-label text-[11px] text-muted">OPEN BENCH NOTES</span>
+        </div>
+
+        <!-- 3-Column Horizontal Grid -->
+        <div id="labsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-6 pb-16 border-b border-hairline"></div>
+
+        <!-- SECTION 05: LOGBOOK · 03 -->
+        <div id="logbook" class="pt-16">
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <p class="mono-label text-[11px] text-muted mb-4">
+                <span class="text-[#9D5CFF] font-semibold">05</span> &nbsp;—&nbsp; LOGBOOK · 03
+              </p>
+              <h2 class="display-section text-4xl sm:text-6xl">
+                Notes on signals &amp; code.
+              </h2>
+              <p class="text-sm sm:text-base text-muted mt-3">
+                Field observations, firmware flashing procedures, and RF measurements.
+              </p>
+            </div>
+            <span class="mono-label text-[11px] text-muted">CLICK ENTRY TO READ</span>
+          </div>
+
+          <!-- Horizontal Logbook Rows -->
+          <div id="logbookList" class="border-t border-hairline"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         8. SECTION 06 — LIGHT FOOTER & ALL 6 SOCIAL MEDIA LINKS (#F5F4F0)
+         ====================================================================== -->
+    <footer id="contact" class="surface-light py-16 sm:py-24 px-5 sm:px-10">
+      <div class="max-w-[1440px] mx-auto">
+        <p class="mono-label text-[11px] text-muted mb-6">
+          <span class="text-[#9D5CFF] font-semibold">06</span> &nbsp;—&nbsp; AVAILABLE FOR COLLABORATION &amp; QSO
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start pb-16 border-b border-hairline">
+          <!-- Left Column: Massive "Let's talk." + Actions -->
+          <div class="lg:col-span-6">
+            <h2 class="display-hero text-[clamp(3.2rem,8vw,6.8rem)]">
+              Let’s talk<span class="text-[#9D5CFF]">.</span>
+            </h2>
+            <p class="text-base sm:text-lg text-muted leading-relaxed mt-5 max-w-md">
+              Open to amateur radio experiments, firmware discussions, antenna builds, and software collaborations.
+            </p>
+
+            <div class="mt-8 flex flex-wrap items-center gap-3.5">
+              <button type="button" onclick="openMessageModal()"
+                class="btn-violet inline-flex items-center gap-2 px-6 py-3 text-xs sm:text-sm cursor-pointer">
+                <span>Send a message</span>
+                <span aria-hidden="true">→</span>
+              </button>
+
+              <button id="copyHandleBtn" type="button"
+                class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-hairline card-panel hover:border-[#9D5CFF] font-mono text-xs transition-colors cursor-pointer">
+                <span>@peodyepod</span>
+                <span class="text-muted text-[10px]">COPY</span>
+              </button>
+            </div>
+            <p id="copyToast" class="font-mono text-[11px] text-[#9D5CFF] mt-2.5 h-4"></p>
+          </div>
+
+          <!-- Right Column: Stacked Hairline List of ALL 6 Social Media Accounts -->
+          <div class="lg:col-span-6">
+            <div id="socialsList" class="border-t border-hairline"></div>
+          </div>
+        </div>
+
+        <!-- Bottom Telemetry Bar -->
+        <div
+          class="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] tracking-wider uppercase text-muted">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-[#22C55E]"></span>
+            <span>© 2026 FEODI ISWHA WIDI</span>
+          </div>
+          <div>
+            SURAKARTA, ID · LOCAL TIME <span id="footerClock" class="text-current font-semibold tabular-nums">23:28
+              WIB</span>
+          </div>
+          <div>
+            PEODYEPOD.MY.ID · 73
+          </div>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- ========================================================================
+       9. COMMAND PALETTE SEARCH MODAL (CTRL+K / CMD+K)
+       ======================================================================== -->
+  <div id="searchModal" role="dialog" aria-modal="true" aria-label="Search Portfolio"
+    class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs p-4 flex items-start justify-center pt-20">
+    <div
+      class="w-full max-w-xl bg-[#141615] text-[#F3F2EE] border border-[#232523] rounded-xl shadow-2xl overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-[#232523]">
+        <span class="font-mono text-xs text-[#9D5CFF]">FREQ / LOG &gt;</span>
+        <input id="searchInput" type="text" placeholder="Cari LAPAN-IO86, UV-K5, ACARS, Flowerpot, atau F4HWN..."
+          class="w-full bg-transparent text-sm text-[#F3F2EE] placeholder-[#8A8C88] focus:outline-none" />
+        <button id="closeSearchBtn" type="button"
+          class="font-mono text-[10px] text-[#8A8C88] hover:text-white px-2 py-1 border border-[#232523] rounded cursor-pointer">ESC</button>
+      </div>
+      <div id="searchResults" class="max-h-80 overflow-y-auto divide-y divide-[#232523]"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       10. TECHNICAL DETAIL & READER MODAL
+       ======================================================================== -->
+  <div id="detailModal" role="dialog" aria-modal="true"
+    class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div
+      class="w-full max-w-xl bg-[#141615] text-[#F3F2EE] border border-[#232523] rounded-xl shadow-2xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-[#232523] pb-4">
+        <div>
+          <p id="detailEyebrow" class="font-mono text-[11px] tracking-widest uppercase text-[#9D5CFF]">BUILD SPEC</p>
+          <h3 id="detailTitle" class="text-2xl font-bold tracking-tight mt-1">Title</h3>
+        </div>
+        <button id="closeDetailBtn" type="button"
+          class="font-mono text-xs text-[#8A8C88] hover:text-white px-2.5 py-1 border border-[#232523] rounded cursor-pointer">
+          CLOSE [ESC]
+        </button>
+      </div>
+
+      <div id="detailBody" class="mt-5 space-y-4 text-sm text-[#D4D3CE] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       11. QUICK MESSAGE MODAL (TELEGRAM / EMAIL DISPATCH)
+       ======================================================================== -->
+  <div id="messageModal" role="dialog" aria-modal="true" aria-label="Send a Message"
+    class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-[#141615] text-[#F3F2EE] border border-[#232523] rounded-xl shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between border-b border-[#232523] pb-4">
+        <div>
+          <p class="font-mono text-[10px] tracking-widest uppercase text-[#9D5CFF]">DIRECT QSO / MESSAGE</p>
+          <h3 class="text-xl font-bold mt-0.5">Ping @peodyepod</h3>
+        </div>
+        <button id="closeMessageBtn" type="button"
+          class="font-mono text-xs text-[#8A8C88] hover:text-white px-2 py-1 border border-[#232523] rounded cursor-pointer">ESC</button>
+      </div>
+
+      <form id="quickMessageForm" class="mt-5 space-y-3.5">
+        <div>
+          <label for="msgName" class="block font-mono text-[10px] uppercase text-[#8A8C88] mb-1">NAMA / CALLSIGN</label>
+          <input id="msgName" type="text" required placeholder="Contoh: Budi / YD2XXX"
+            class="w-full rounded-lg bg-[#0D0E0D] border border-[#232523] px-3.5 py-2.5 text-sm text-[#F3F2EE] focus:outline-none focus:border-[#9D5CFF]" />
+        </div>
+        <div>
+          <label for="msgTopic" class="block font-mono text-[10px] uppercase text-[#8A8C88] mb-1">TOPIK</label>
+          <input id="msgTopic" type="text" required placeholder="Satelit LAPAN-IO86, UV-K5, atau Web Collab"
+            class="w-full rounded-lg bg-[#0D0E0D] border border-[#232523] px-3.5 py-2.5 text-sm text-[#F3F2EE] focus:outline-none focus:border-[#9D5CFF]" />
+        </div>
+        <div>
+          <label for="msgBody" class="block font-mono text-[10px] uppercase text-[#8A8C88] mb-1">PESAN</label>
+          <textarea id="msgBody" rows="3" required placeholder="Tulis pesan Anda di sini..."
+            class="w-full rounded-lg bg-[#0D0E0D] border border-[#232523] px-3.5 py-2.5 text-sm text-[#F3F2EE] focus:outline-none focus:border-[#9D5CFF]"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button type="submit" class="btn-violet w-full py-2.5 text-xs sm:text-sm cursor-pointer">
+            Kirim via Telegram (@peodyepod) ↗
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       12. CENTRAL SITE_CONFIG & APPLICATION JAVASCRIPT
+       ======================================================================== -->
+  <script>
+    /**
+     * ========================================================================
+     * SITE_CONFIG — EDITABLE CENTRAL DATA FOR ANTIGRAVITY IDE
+     * ========================================================================
+     * Semua teks, frekuensi, proyek, catatan logbook, dan link sosial media
+     * dipusatkan di sini agar mudah diperbarui sebelum push ke GitHub Pages.
+     */
+    const SITE_CONFIG = {
+      profile: {
+        name: 'Feodi Iswha Widi',
+        handle: '@peodyepod',
+        domain: 'peodyepod.my.id',
+        qth: 'Surakarta, Indonesia',
+        gridSquare: 'OI52',
+        university: 'Universitas Muhammadiyah Surakarta',
+        major: 'Teknik Informatika',
+        telegramHandle: 'peodyepod'
+      },
+
+      // Live Telemetry Console Presets (Section 02)
+      signalPresets: {
+        sstv: {
+          title: 'MODE: SSTV ROBOT36 · LAPAN-IO86 DOWNLINK',
+          meta: 'FREQ: 145.825 MHz · SNR: +18.4 dB · ANT: 5-EL YAGI',
+          bearing: 'AZ 214° · EL 48°',
+          toneBase: 1900,
+          lines: [
+            '[UTC+7] AOS LAPAN-A2 / ORARI (IO-86) — MAX ELEVATION 52°',
+            '[RX   ] QUANSHENG UV-K5 (F4HWN) + DIRECTIONAL YAGI VHF',
+            '[SYNC ] VIS CODE 08 DETECTED -> ROBOT 36 COLOR MODE',
+            '[LINE ] DECODING SCANLINE 184/240 ... SYNC PULSE LOCKED',
+            '[SAVE ] FRAME BUFFER SAVED: IO86_SSTV_SURAKARTA_PASS.PNG'
+          ]
+        },
+        acars: {
+          title: 'MODE: ACARS VHF AIRBAND · MSK 2400 BPS',
+          meta: 'FREQ: 131.550 MHz · SNR: +21.0 dB · FL360 OVER JAVA',
+          bearing: 'AZ 112° · DIST 64 KM',
+          toneBase: 2400,
+          lines: [
+            '[UTC+7] ACARS FRAME RECEIVED — CHANNEL 131.550 MHZ AM',
+            '[ADDR ] AIRCRAFT REG: PK-G** | FLIGHT: GIA*** | LABEL: H1',
+            '[POS  ] LAT -07.5561 LON 110.8283 | ALT 36,000 FT | MACH 0.82',
+            '[TELEM] WIND 265/42KT · SAT -46C · FUEL REM 14.2T',
+            '[CRC  ] CHECKSUM VALID (0 ERRORS) — LOGGED TO LOCAL DB'
+          ]
+        },
+        aprs: {
+          title: 'MODE: APRS AX.25 PACKET · AFSK 1200 BAUD',
+          meta: 'FREQ: 144.390 MHz · WIDE1-1,WIDE2-1 · DIGIPEATER RX',
+          bearing: 'AZ 085° · VHF 2M',
+          toneBase: 1200,
+          lines: [
+            '[UTC+7] AX.25 UI FRAME DECODED ON 144.390 MHZ',
+            '[PATH ] PEODYEPOD-7>APRS,WIDE1-1,WIDE2-1:!/0733.36S/11049.70E[',
+            '[WX   ] SURAKARTA QTH · TEMP 28C · HUM 74% · BARO 1011 HPA',
+            '[MSG  ] STATUS: PORTABLE VHF/UHF FIELD TEST — 73!',
+            '[IGATE] PACKET VERIFIED & TIMESTAMPED'
+          ]
+        },
+        digital: {
+          title: 'MODE: DIGITAL VOICE & TRUNKING · P25 / TETRA',
+          meta: 'FREQ: 412.020 MHz · C4FM / PI/4-DQPSK · DSP PIPELINE',
+          bearing: 'AZ 310° · UHF 70CM',
+          toneBase: 1650,
+          lines: [
+            '[UTC+7] BASEBAND DISCRIMINATOR TAP -> DSP DEMODULATOR',
+            '[SYNC ] FRAME SYNC DETECTED (NAC 0x293 / MCC 510)',
+            '[SLOT ] TDMA TIMESLOT 1..4 BURST STRUCTURE LOCKED',
+            '[BER  ] BIT ERROR RATE: 0.14% — CLEAN CONSTELLATION',
+            '[INFO ] METADATA & CHANNEL ACTIVITY LOGGED'
+          ]
+        }
+      },
+
+      // Section 03: 2x2 Field Work Projects
+      fieldProjects: [
+        {
+          id: 'repeater',
+          title: 'Emergency VHF/UHF Repeater',
+          subtitle: 'Portable duplex relay station engineered for rapid off-grid communications.',
+          tag: 'REPEATER.PEODYEPOD.MY.ID ↗',
+          freq: '145.000 / 435.000 MHz',
+          artType: 'repeater',
+          specs: [
+            'Arsitektur cross-band & duplex VHF/UHF portabel untuk skenario komunikasi darurat.',
+            'Antarmuka kontrol RX-to-TX (COR/VOX) dengan proteksi time-out timer (TOT).',
+            'Catu daya baterai DC lapangan untuk operasi mandiri tanpa listrik PLN.'
+          ]
+        },
+        {
+          id: 'digital-lab',
+          title: 'Digital Voice & Packet Lab',
+          subtitle: 'APRS position beaconing, Project 25 (P25), and TETRA digital signal decoding.',
+          tag: 'DIGITAL.PEODYEPOD.MY.ID ↗',
+          freq: '144.390 / 412.020 MHz',
+          artType: 'digital',
+          specs: [
+            'Dekode paket posisi APRS AX.25 1200 baud menggunakan audio baseband transceiver.',
+            'Analisis struktur frame digital APCO P25 dan modulasi TDMA TETRA.',
+            'Integrasi jalur audio HT ke perangkat lunak pemrosesan sinyal digital.'
+          ]
+        },
+        {
+          id: 'flowerpot',
+          title: 'VHF/UHF Flowerpot Antenna',
+          subtitle: 'Coaxial collinear Flowerpot antenna built from RG-58 coax for low-SWR portable ops.',
+          tag: 'ANTENNA.PEODYEPOD.MY.ID ↗',
+          freq: '144.000 — 435.000 MHz',
+          artType: 'flowerpot',
+          specs: [
+            'Konstruksi antena omnidirectional berbahan kabel coaxial RG-58 dan choke balun lilit.',
+            'Perhitungan faktor kecepatan (velocity factor) dielektrik untuk resonansi presisi.',
+            'Ringan, tahan cuaca di dalam pipa PVC, dan mudah dibawa saat kegiatan lapangan.'
+          ]
+        },
+        {
+          id: 'spectrum-fm',
+          title: 'FM Transmitter & Spectrum Monitor',
+          subtitle: 'RF modulation fundamentals, harmonics filtering, and wide-band frequency monitoring.',
+          tag: 'SPECTRUM.PEODYEPOD.MY.ID ↗',
+          freq: '88.000 — 470.000 MHz',
+          artType: 'spectrum',
+          specs: [
+            'Pemahaman blok osilator, buffer, dan penguat daya pada pemancar radio FM.',
+            'Monitoring spektrum frekuensi secara real-time untuk analisis lebar pita dan deviasi.',
+            'Identifikasi karakteristik sinyal analog maupun digital di pita VHF dan UHF.'
+          ]
+        },
+        {
+          id: 'sat-sstv',
+          title: 'LAPAN-IO86 & SSTV Decode',
+          subtitle: 'Orbital pass tracking and slow-scan television image decoding using HT + directional Yagi.',
+          tag: 'SAT.PEODYEPOD.MY.ID ↗',
+          freq: '145.825 MHz Downlink',
+          artType: 'satellite',
+          hiddenInMainGrid: true,
+          specs: [
+            'Pelacakan jadwal lintasan satelit LAPAN-A2 / ORARI (IO-86) di atas koordinat Surakarta.',
+            'Pengarahan antena Yagi secara manual mengikuti perubahan sudut elevasi dan azimut.',
+            'Dekode sinyal audio downlink menjadi gambar SSTV secara langsung.'
+          ]
+        },
+        {
+          id: 'acars-rx',
+          title: 'ACARS Live Airband RX',
+          subtitle: 'Direct VHF reception and live decoding of aircraft telemetry & position messages.',
+          tag: 'ACARS.PEODYEPOD.MY.ID ↗',
+          freq: '131.550 / 131.725 MHz',
+          artType: 'acars',
+          hiddenInMainGrid: true,
+          specs: [
+            'Penerimaan sinyal data VHF airband pesawat komersial yang melintas di udara.',
+            'Dekode frame pesan ACARS termasuk nomor penerbangan, ketinggian, dan laporan posisi.',
+            'Pencatatan log telemetri penerbangan secara real-time.'
+          ]
+        }
+      ],
+
+      // Section 04: 3 Labs Cards
+      labs: [
+        {
+          id: 'lab-uvk5',
+          category: 'FIRMWARE · MOD',
+          year: '2026',
+          title: 'UV-K5 Firmware Matrix',
+          summary: 'Perbandingan fitur F4HWN, IJV Radio, dan Dondji untuk spectrum analyzer & S-meter.',
+          details: 'Dokumentasi prosedur backup EEPROM kalibrasi bawaan Quansheng UV-K5 sebelum melakukan flashing firmware open-source F4HWN, IJV Radio, maupun Dondji agar sensitivitas penerima tetap terjaga.'
+        },
+        {
+          id: 'lab-calc',
+          category: 'ANTENNA · TOOL',
+          year: '2026',
+          title: 'Yagi & Flowerpot Calc',
+          summary: 'Kalkulator panjang elemen antena Flowerpot coaxial dan Yagi directional VHF/UHF.',
+          details: 'Perhitungan cepat panjang radiator atas, sleeve bawah, jumlah lilitan choke balun RG-58 untuk antena Flowerpot, serta jarak antar elemen reflektor-driven-director pada antena Yagi.'
+        },
+        {
+          id: 'lab-domain',
+          category: 'INFRASTRUCTURE · WEB',
+          year: '2026',
+          title: 'peodyepod.my.id',
+          summary: 'Arsitektur hosting statis tanpa bloat di GitHub Pages dengan DNS & SSL Cloudflare.',
+          details: 'Website personal Feodi Iswha Widi yang dirancang dengan zero-framework bloat, tipografi editorial, dan rendering Canvas 60fps.'
+        }
+      ],
+
+      // Section 05: 3 Logbook Articles
+      logbook: [
+        {
+          id: 'log-io86',
+          date: '11 DEC 2026',
+          title: 'Menangkap Citra SSTV dari Satelit LAPAN-IO86 dengan HT & Antena Yagi',
+          summary: 'Catatan lapangan menghitung sudut elevasi lintasan, mengatasi efek Doppler, dan mendekode audio SSTV secara bersih.',
+          readTime: '4 MIN READ',
+          content: [
+            'Mendengarkan dan mendekode transmisi dari satelit radio amatir seperti LAPAN-IO86 membutuhkan persiapan waktu lintasan (AOS hingga LOS) yang presisi serta antena pengarah yang tepat.',
+            'Dengan menggabungkan Handheld Transceiver (HT) dan antena Yagi VHF/UHF buatan sendiri, arah polarisasi antena dapat diputar mengikuti rotasi satelit di orbit rendah (LEO) untuk meminimalkan fading sinyal.',
+            'Audio downlink kemudian dialirkan ke dekoder SSTV sehingga garis demi garis citra dari luar angkasa tersusun utuh tanpa kehilangan sinkronisasi.'
+          ]
+        },
+        {
+          id: 'log-uvk5',
+          date: '28 NOV 2026',
+          title: 'Eksplorasi Firmware Open-Source Quansheng UV-K5: F4HWN, IJV Radio & Dondji',
+          summary: 'Membuka potensi tersembunyi transceiver terjangkau dengan spectrum analyzer real-time dan pengaturan modulasi presisi.',
+          readTime: '5 MIN READ',
+          content: [
+            'Quansheng UV-K5 menjadi platform eksperimen populer di kalangan pegiat radio amatir karena arsitektur mikrokontrolernya mendukung pembaruan firmware kustom.',
+            'Langkah paling krusial sebelum melakukan flashing adalah mencadangkan file kalibrasi EEPROM bawaan pabrik. Setelah aman, firmware seperti F4HWN, IJV Radio, dan Dondji menghadirkan tampilan spektrum real-time, S-meter yang jauh lebih akurat, serta fleksibilitas mode penerimaan.'
+          ]
+        },
+        {
+          id: 'log-flowerpot',
+          date: '14 NOV 2026',
+          title: 'Merakit Antena Flowerpot VHF/UHF Darurat dari Kabel Coaxial RG-58',
+          summary: 'Solusi antena omnidirectional ringan, murah, dan ber-SWR rendah untuk stasiun lapangan maupun repeater darurat.',
+          readTime: '3 MIN READ',
+          content: [
+            'Antena Flowerpot (coaxial dipole dengan RF choke) sangat andal untuk operasi darurat VHF/UHF karena tidak membutuhkan radial tambahan dan dapat dimasukkan ke dalam pipa PVC.',
+            'Kunci keberhasilannya terletak pada pemotongan bagian konduktor tengah, pengupasan lapisan luar sesuai velocity factor kabel RG-58, serta pembuatan lilitan choke yang mencegah arus balik RF pada jalur feedline.'
+          ]
+        }
+      ],
+
+      // Section 06: ALL 6 Official Social Media Accounts
+      socials: [
+        { name: 'INSTAGRAM', handle: '@peodyepod', url: 'https://instagram.com/peodyepod' },
+        { name: 'THREADS', handle: '@peodyepod', url: 'https://threads.net/@peodyepod' },
+        { name: 'TELEGRAM', handle: '@peodyepod', url: 'https://t.me/peodyepod' },
+        { name: 'X', handle: '@peodyepod', url: 'https://x.com/peodyepod' },
+        { name: 'FACEBOOK', handle: '@peodyepod', url: 'https://facebook.com/peodyepod' },
+        { name: 'SPOTIFY', handle: '@peodyepod', url: 'https://open.spotify.com/user/peodyepod' }
+      ]
+    };
+
+    /**
+     * ========================================================================
+     * 1. PIXEL DOT-MATRIX WAVE PRELOADER (~ peodyepod)
+     * ========================================================================
+     */
+    (function initPreloader() {
+      const preloader = document.getElementById('preloader');
+      const canvas = document.getElementById('preloaderCanvas');
+      const skipBtn = document.getElementById('skipPreloaderBtn');
+      if (!preloader || !canvas) return;
+
+      const ctx = canvas.getContext('2d');
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const width = 680;
+      const height = 160;
+      canvas.width = width * dpr;
+      canvas.height = height * dpr;
+      ctx.scale(dpr, dpr);
+
+      // 5x7 Pixel Bitmap Font for 'peodyepod'
+      const FONT_5X7 = {
+        p: ['11110', '10001', '10001', '11110', '10000', '10000', '10000'],
+        e: ['01110', '10001', '11111', '10000', '01111', '00000', '00000'],
+        o: ['01110', '10001', '10001', '10001', '01110', '00000', '00000'],
+        d: ['00001', '00001', '01111', '10001', '01111', '00000', '00000'],
+        y: ['10001', '10001', '01111', '00001', '01110', '00000', '00000']
+      };
+
+      const word = 'peodyepod';
+      const dotSize = 4.2;
+      const gap = 2;
+      const step = dotSize + gap;
+      const startTime = performance.now();
+      const duration = 1750;
+      let finished = false;
+
+      function closePreloader() {
+        if (finished) return;
+        finished = true;
+        preloader.style.opacity = '0';
+        preloader.style.pointerEvents = 'none';
+        setTimeout(() => { preloader.style.display = 'none'; }, 520);
+      }
+
+      skipBtn.addEventListener('click', closePreloader);
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closePreloader();
+      });
+
+      function renderFrame(now) {
+        if (finished) return;
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+
+        ctx.clearRect(0, 0, width, height);
+
+        const totalCols = 94;
+        const activeCols = Math.floor(progress * (totalCols + 14));
+        const originX = 32;
+        const originY = 56;
+
+        // Draw animated sine wave (~) on left (cols 0..22)
+        for (let col = 0; col < 22; col++) {
+          if (col > activeCols) continue;
+          const waveY = Math.round(Math.sin((col / 21) * Math.PI * 2 - elapsed * 0.008) * 2.5 + 3.5);
+          for (let row = 0; row < 8; row++) {
+            const dist = Math.abs(row - waveY);
+            if (dist <= 1) {
+              ctx.fillStyle = dist === 0 ? '#9D5CFF' : '#F3F2EE';
+              ctx.fillRect(originX + col * step, originY + row * step, dotSize, dotSize);
+            }
+          }
+        }
+
+        // Draw 'peodyepod' column-by-column starting at col 27
+        let cursorCol = 27;
+        for (let i = 0; i < word.length; i++) {
+          const glyph = FONT_5X7[word[i]];
+          for (let c = 0; c < 5; c++) {
+            const globalCol = cursorCol + c;
+            if (globalCol <= activeCols) {
+              for (let r = 0; r < 7; r++) {
+                if (glyph[r][c] === '1') {
+                  ctx.fillStyle = '#F3F2EE';
+                  ctx.fillRect(originX + globalCol * step, originY + (r + 1) * step, dotSize, dotSize);
+                }
+              }
+            }
+          }
+          cursorCol += 7;
+        }
+
+        if (progress < 1) {
+          requestAnimationFrame(renderFrame);
+        } else {
+          setTimeout(closePreloader, 320);
+        }
+      }
+
+      requestAnimationFrame(renderFrame);
+    })();
+
+    /**
+     * ========================================================================
+     * 2. LIVE SURAKARTA WIB CLOCK (UTC+7) & THEME MODE SWITCHER (SPLIT/DARK/LIGHT)
+     * ========================================================================
+     */
+    function updateSurakartaClock() {
+      const now = new Date();
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const timeStr = formatter.format(now);
+      const navClock = document.getElementById('navClock');
+      const footerClock = document.getElementById('footerClock');
+      if (navClock) navClock.textContent = timeStr.slice(0, 5);
+      if (footerClock) footerClock.textContent = `${timeStr} WIB`;
+    }
+    updateSurakartaClock();
+    setInterval(updateSurakartaClock, 1000);
+
+    // ========================================================================
+    // INTERACTIVE MOUSE & TOUCH TRACKING SPLIT ENGINE (SPRING / LERP PHYSICS)
+    // ========================================================================
+    const heroSection = document.getElementById('heroSection');
+    const splitEdgeCanvas = document.getElementById('splitEdgeCanvas');
+    const splitReadouts = document.querySelectorAll('.split-readout');
+    const themeButtons = document.querySelectorAll('.theme-btn');
+
+    let currentMode = localStorage.getItem('peodyepod_theme_mode') || 'split';
+    let targetSplit = currentMode === 'dark' ? 0 : currentMode === 'light' ? 100 : 50;
+    let currentSplit = targetSplit;
+    let splitVelocity = 0;
+
+    function updateSplitDOM(pct) {
+      const clamped = Math.max(0, Math.min(100, pct));
+      if (heroSection) {
+        heroSection.style.setProperty('--split-x', `${clamped.toFixed(2)}%`);
+      }
+      const lightPct = Math.round(clamped);
+      const darkPct = 100 - lightPct;
+      splitReadouts.forEach(el => {
+        el.textContent = `LIGHT // ${lightPct}%  ·  DARK // ${darkPct}%`;
+      });
+    }
+
+    function setThemeMode(mode) {
+      currentMode = mode;
+      document.documentElement.setAttribute('data-theme-mode', mode);
+      localStorage.setItem('peodyepod_theme_mode', mode);
+
+      if (mode === 'split') {
+        targetSplit = 50;
+      } else if (mode === 'dark') {
+        targetSplit = 0;
+      } else if (mode === 'light') {
+        targetSplit = 100;
+      }
+
+      themeButtons.forEach(btn => {
+        if (btn.dataset.mode === mode) {
+          btn.classList.add('bg-[#9D5CFF]', 'text-[#0D0E0D]', 'font-semibold');
+          btn.classList.remove('text-muted');
+        } else {
+          btn.classList.remove('bg-[#9D5CFF]', 'text-[#0D0E0D]', 'font-semibold');
+          btn.classList.add('text-muted');
+        }
+      });
+    }
+
+    setThemeMode(currentMode);
+    themeButtons.forEach(btn => {
+      btn.addEventListener('click', () => setThemeMode(btn.dataset.mode));
+    });
+
+    // Track Mouse & Touch X-position across Hero Section when in SPLIT mode
+    function handleHeroPointerMove(clientX) {
+      if (currentMode !== 'split' || !heroSection) return;
+      const rect = heroSection.getBoundingClientRect();
+      if (rect.width <= 0) return;
+      const ratio = ((clientX - rect.left) / rect.width) * 100;
+      targetSplit = Math.max(4, Math.min(96, ratio));
+    }
+
+    if (heroSection) {
+      heroSection.addEventListener('mousemove', (e) => {
+        handleHeroPointerMove(e.clientX);
+      });
+
+      heroSection.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches.length > 0) {
+          handleHeroPointerMove(e.touches[0].clientX);
+        }
+      }, { passive: true });
+    }
+
+    // Continuous 60fps Lerp Loop + Pixel-Matrix Dithered Edge Strip Renderer
+    (function initSplitLoop() {
+      const ctx = splitEdgeCanvas ? splitEdgeCanvas.getContext('2d') : null;
+
+      function resizeEdgeCanvas() {
+        if (!splitEdgeCanvas || !heroSection) return;
+        splitEdgeCanvas.width = 28;
+        splitEdgeCanvas.height = heroSection.offsetHeight || 680;
+      }
+      resizeEdgeCanvas();
+      window.addEventListener('resize', resizeEdgeCanvas);
+
+      function tick(now) {
+        const prev = currentSplit;
+        currentSplit += (targetSplit - currentSplit) * 0.14;
+        splitVelocity = Math.abs(currentSplit - prev);
+
+        updateSplitDOM(currentSplit);
+
+        // Render pixel-block dithered transition strip along the split edge
+        if (ctx && splitEdgeCanvas) {
+          const w = splitEdgeCanvas.width;
+          const h = splitEdgeCanvas.height;
+          ctx.clearRect(0, 0, w, h);
+
+          // Hide divider blocks cleanly when locked at 0% or 100%
+          if (currentSplit > 0.4 && currentSplit < 99.6) {
+            const blockSize = 4;
+            const centerCol = Math.floor(w / 2);
+            const energyBoost = Math.min(1, splitVelocity * 0.55);
+
+            // Crisp 1px hairline spine
+            ctx.fillStyle = 'rgba(157, 92, 255, 0.55)';
+            ctx.fillRect(centerCol, 0, 1, h);
+
+            for (let y = 0; y < h; y += blockSize) {
+              const wave = Math.sin(y * 0.045 + now * 0.005);
+              const dither = Math.cos(y * 0.13 - now * 0.007);
+              const shift = Math.round(wave * (3 + energyBoost * 5));
+
+              if (dither > -0.15) {
+                ctx.fillStyle = dither > 0.55 ? '#9D5CFF' : (wave > 0 ? '#111312' : '#F3F0E8');
+                ctx.fillRect(centerCol - 2 + shift, y, blockSize, blockSize);
+              }
+              if (energyBoost > 0.12 && Math.sin(y * 0.21 + now * 0.01) > 0.3) {
+                ctx.fillStyle = '#F59E0B';
+                ctx.fillRect(centerCol - 4 - shift, y, 3, 3);
+              }
+            }
+          }
+        }
+
+        requestAnimationFrame(tick);
+      }
+      requestAnimationFrame(tick);
+    })();
+
+    /**
+     * ========================================================================
+     * 3. HERO SUBTLE ASCII GLYPH DRIFT (RIGHT DARK HALF)
+     * ========================================================================
+     */
+    (function initHeroMatrix() {
+      const canvas = document.getElementById('heroMatrixCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const glyphs = ['·', ':', '+', '~', '0', '1', '¤'];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth || 600;
+        canvas.height = canvas.offsetHeight || 500;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function draw(t) {
+        const w = canvas.width;
+        const h = canvas.height;
+        ctx.clearRect(0, 0, w, h);
+        ctx.font = '11px "IBM Plex Mono", monospace';
+
+        const spacing = 26;
+        for (let y = 20; y < h; y += spacing) {
+          for (let x = 20; x < w; x += spacing) {
+            const n = Math.sin(x * 0.015 + t * 0.0012) * Math.cos(y * 0.015 - t * 0.001);
+            if (n > 0.28) {
+              const idx = Math.floor(((n + 1) / 2) * glyphs.length) % glyphs.length;
+              ctx.fillStyle = n > 0.65 ? 'rgba(157, 92, 255, 0.55)' : 'rgba(138, 140, 136, 0.25)';
+              ctx.fillText(glyphs[idx], x, y);
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      requestAnimationFrame(draw);
+    })();
+
+    /**
+     * ========================================================================
+     * 4. SECTION 01: 3D ASCII TOPOGRAPHICAL WAVE CANVAS
+     * ========================================================================
+     */
+    (function initTopoWave() {
+      const canvas = document.getElementById('topoWaveCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const chars = ['.', ':', '-', '=', '+', '*', '#', '%', '@'];
+
+      function resize() {
+        canvas.width = canvas.offsetWidth || 1200;
+        canvas.height = canvas.offsetHeight || 280;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function render(now) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const time = now * 0.0015;
+
+        ctx.fillStyle = '#090A09';
+        ctx.fillRect(0, 0, w, h);
+        ctx.font = '11px "IBM Plex Mono", monospace';
+
+        const cols = Math.floor(w / 11);
+        const rows = 24;
+
+        for (let r = 0; r < rows; r++) {
+          const depth = r / rows;
+          const baseY = h * 0.22 + depth * (h * 0.68);
+          for (let c = 0; c < cols; c++) {
+            const nx = (c / cols) * 7.5;
+            const wave1 = Math.sin(nx + time + depth * 3.2) * 24;
+            const wave2 = Math.cos(nx * 1.9 - time * 1.3 + depth * 2.1) * 14;
+            const envelope = Math.sin((c / cols) * Math.PI);
+            const y = baseY + (wave1 + wave2) * envelope;
+
+            const energy = Math.min(1, Math.max(0, (wave1 + wave2 + 38) / 76));
+            const charIdx = Math.floor(energy * (chars.length - 1));
+
+            if (energy > 0.62) {
+              ctx.fillStyle = `rgba(157, 92, 255, ${0.45 + depth * 0.55})`;
+            } else {
+              ctx.fillStyle = `rgba(243, 242, 238, ${0.14 + depth * 0.45})`;
+            }
+            ctx.fillText(chars[charIdx], c * 11, y);
+          }
+        }
+        requestAnimationFrame(render);
+      }
+      requestAnimationFrame(render);
+    })();
+
+    /**
+     * ========================================================================
+     * 5. SECTION 02: INTERACTIVE RF SIGNALS CONSOLE + WATERFALL + POLAR PLOT
+     * ========================================================================
+     */
+    let activeSignalKey = 'sstv';
+    const consoleModeTitle = document.getElementById('consoleModeTitle');
+    const consoleSignalMeta = document.getElementById('consoleSignalMeta');
+    const consoleOutput = document.getElementById('consoleOutput');
+    const polarBearing = document.getElementById('polarBearing');
+
+    function setSignalMode(key) {
+      const preset = SITE_CONFIG.signalPresets[key];
+      if (!preset) return;
+      activeSignalKey = key;
+
+      consoleModeTitle.textContent = preset.title;
+      consoleSignalMeta.textContent = preset.meta;
+      polarBearing.textContent = preset.bearing;
+      consoleOutput.textContent = preset.lines.join('\n');
+
+      document.querySelectorAll('.signal-tab').forEach(tab => {
+        if (tab.dataset.freq === key) {
+          tab.classList.add('bg-[#9D5CFF]', 'text-[#0D0E0D]', 'font-semibold');
+          tab.classList.remove('text-muted');
+        } else {
+          tab.classList.remove('bg-[#9D5CFF]', 'text-[#0D0E0D]', 'font-semibold');
+          tab.classList.add('text-muted');
+        }
+      });
+    }
+
+    document.querySelectorAll('.signal-tab').forEach(tab => {
+      tab.addEventListener('click', () => setSignalMode(tab.dataset.freq));
+    });
+    setSignalMode('sstv');
+
+    // Waterfall Canvas
+    (function initWaterfall() {
+      const canvas = document.getElementById('waterfallCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+
+      function resize() {
+        canvas.width = canvas.offsetWidth || 500;
+        canvas.height = canvas.offsetHeight || 96;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function drawWaterfall(now) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const preset = SITE_CONFIG.signalPresets[activeSignalKey];
+        const centerRatio = (preset.toneBase - 600) / 2400;
+
+        // Scroll image down by 2px
+        const imgData = ctx.getImageData(0, 0, w, h - 2);
+        ctx.putImageData(imgData, 0, 2);
+
+        // Draw new top scanline
+        for (let x = 0; x < w; x += 3) {
+          const norm = x / w;
+          const jitter = Math.sin(now * 0.006) * 0.04;
+          const dist = Math.abs(norm - (centerRatio + jitter));
+          const noise = Math.random() * 0.25;
+          const carrier = Math.max(0, 1 - dist * 16);
+          const intensity = Math.min(1, carrier + noise * 0.4);
+
+          if (intensity > 0.65) {
+            ctx.fillStyle = '#9D5CFF';
+          } else if (intensity > 0.32) {
+            ctx.fillStyle = '#4C2A85';
+          } else {
+            ctx.fillStyle = '#111312';
+          }
+          ctx.fillRect(x, 0, 3, 2);
+        }
+        requestAnimationFrame(drawWaterfall);
+      }
+      requestAnimationFrame(drawWaterfall);
+    })();
+
+    // 3D Wireframe / Yagi Azimuth Polar Plot Canvas
+    (function initPolarPlot() {
+      const canvas = document.getElementById('polarCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      canvas.width = 280;
+      canvas.height = 240;
+
+      function renderPolar(now) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const radius = 88;
+        const t = now * 0.0012;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // Concentric Elevation Rings
+        ctx.strokeStyle = '#232523';
+        ctx.lineWidth = 1;
+        [0.33, 0.66, 1].forEach(scale => {
+          ctx.beginPath();
+          ctx.arc(cx, cy, radius * scale, 0, Math.PI * 2);
+          ctx.stroke();
+        });
+
+        // Crosshairs
+        ctx.beginPath();
+        ctx.moveTo(cx - radius - 8, cy);
+        ctx.lineTo(cx + radius + 8, cy);
+        ctx.moveTo(cx, cy - radius - 8);
+        ctx.lineTo(cx, cy + radius + 8);
+        ctx.stroke();
+
+        // Cardinal Labels
+        ctx.fillStyle = '#8A8C88';
+        ctx.font = '10px "IBM Plex Mono", monospace';
+        ctx.textAlign = 'center';
+        ctx.fillText('N', cx, cy - radius - 11);
+        ctx.fillText('S', cx, cy + radius + 18);
+        ctx.fillText('W', cx - radius - 14, cy + 3);
+        ctx.fillText('E', cx + radius + 14, cy + 3);
+
+        // Dotted 3D Rotating Sphere Latitudes
+        for (let lat = -2; lat <= 2; lat++) {
+          const latY = cy + (lat / 3) * radius * 0.85;
+          const rx = Math.sqrt(Math.max(0, radius * radius - Math.pow((lat / 3) * radius * 0.85, 2)));
+          for (let a = 0; a < Math.PI * 2; a += 0.25) {
+            const px = cx + Math.cos(a + t) * rx;
+            const py = latY + Math.sin(a + t) * 7;
+            ctx.fillStyle = Math.sin(a + t) > 0 ? 'rgba(243,242,238,0.45)' : 'rgba(138,140,136,0.16)';
+            ctx.fillRect(px, py, 1.8, 1.8);
+          }
+        }
+
+        // Yagi Directional Beam Cone
+        const beamAngle = (214 - 90) * (Math.PI / 180) + Math.sin(t * 0.8) * 0.14;
+        ctx.fillStyle = 'rgba(157, 92, 255, 0.16)';
+        ctx.beginPath();
+        ctx.moveTo(cx, cy);
+        ctx.arc(cx, cy, radius, beamAngle - 0.24, beamAngle + 0.24);
+        ctx.closePath();
+        ctx.fill();
+
+        // Satellite / Target Lock Dot
+        const satX = cx + Math.cos(beamAngle) * (radius * 0.58);
+        const satY = cy + Math.sin(beamAngle) * (radius * 0.58);
+        ctx.fillStyle = '#9D5CFF';
+        ctx.beginPath();
+        ctx.arc(satX, satY, 4.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        requestAnimationFrame(renderPolar);
+      }
+      requestAnimationFrame(renderPolar);
+    })();
+
+    /**
+     * ========================================================================
+     * 6. RENDER SECTION 03 (2x2 FIELD WORK), SECTION 04 (LABS), SECTION 05 & 06
+     * ========================================================================
+     */
+    function createTechnicalArtworkSVG(type, freq) {
+      const visuals = {
+        repeater: `
+          <svg class="w-full h-full" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#111211"/>
+            <g stroke="#232523" stroke-width="1">
+              <line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="180" x2="640" y2="180"/><line x1="0" y1="270" x2="640" y2="270"/>
+              <line x1="160" y1="0" x2="160" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/><line x1="480" y1="0" x2="480" y2="360"/>
+            </g>
+            <circle cx="320" cy="145" r="44" stroke="#9D5CFF" stroke-width="2" stroke-dasharray="6 6"/>
+            <circle cx="320" cy="145" r="82" stroke="#9D5CFF" stroke-width="1.2" stroke-opacity="0.45"/>
+            <path d="M320 135L280 285H360L320 135Z" stroke="#F3F2EE" stroke-width="2.5"/>
+            <line x1="294" y1="225" x2="346" y2="225" stroke="#F3F2EE" stroke-width="2"/>
+            <rect x="34" y="30" width="210" height="28" rx="4" fill="#1B1D1C" stroke="#2D302E"/>
+            <text x="48" y="48" fill="#9D5CFF" font-family="IBM Plex Mono, monospace" font-size="11" font-weight="600">DUPLEX RELAY · ${freq}</text>
+          </svg>
+        `,
+        digital: `
+          <svg class="w-full h-full" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#111211"/>
+            <path d="M40 210H110V130H190V250H270V130H350V210H410V115H490V250H600" stroke="#9D5CFF" stroke-width="3"/>
+            <rect x="44" y="40" width="150" height="34" rx="4" fill="#1B1D1C" stroke="#2D302E"/>
+            <text x="119" y="61" text-anchor="middle" fill="#F3F2EE" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">APRS AX.25</text>
+            <rect x="214" y="40" width="150" height="34" rx="4" fill="#1B1D1C" stroke="#9D5CFF"/>
+            <text x="289" y="61" text-anchor="middle" fill="#9D5CFF" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">APCO P25</text>
+            <rect x="384" y="40" width="150" height="34" rx="4" fill="#1B1D1C" stroke="#2D302E"/>
+            <text x="459" y="61" text-anchor="middle" fill="#F3F2EE" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">TETRA TDMA</text>
+            <text x="44" y="318" fill="#8A8C88" font-family="IBM Plex Mono, monospace" font-size="11">BASEBAND DSP PIPELINE · ${freq}</text>
+          </svg>
+        `,
+        flowerpot: `
+          <svg class="w-full h-full" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#111211"/>
+            <line x1="220" y1="42" x2="220" y2="318" stroke="#F3F2EE" stroke-width="4"/>
+            <rect x="210" y="112" width="20" height="72" rx="3" fill="#9D5CFF"/>
+            <path d="M220 220C202 220 202 236 220 236C238 236 238 252 220 252C202 252 202 268 220 268" stroke="#9D5CFF" stroke-width="3"/>
+            <rect x="290" y="74" width="290" height="210" rx="6" fill="#141615" stroke="#232523"/>
+            <text x="314" y="112" fill="#9D5CFF" font-family="IBM Plex Mono, monospace" font-size="12" font-weight="600">COAXIAL FLOWERPOT SPEC</text>
+            <text x="314" y="144" fill="#F3F2EE" font-family="IBM Plex Mono, monospace" font-size="11">FEEDLINE   : RG-58 / 50 OHM</text>
+            <text x="314" y="172" fill="#F3F2EE" font-family="IBM Plex Mono, monospace" font-size="11">CHOKE      : 9-TURN AIR COIL</text>
+            <text x="314" y="200" fill="#F3F2EE" font-family="IBM Plex Mono, monospace" font-size="11">BAND       : ${freq}</text>
+            <text x="314" y="228" fill="#22C55E" font-family="IBM Plex Mono, monospace" font-size="11">SWR TARGET : &lt; 1.3 : 1</text>
+          </svg>
+        `,
+        spectrum: `
+          <svg class="w-full h-full" viewBox="0 0 640 360" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect width="640" height="360" fill="#111211"/>
+            <path d="M40 270L110 264L150 220L185 266L260 260L310 86L345 260L430 262L475 152L510 264L600 268" stroke="#9D5CFF" stroke-width="3"/>
+            <circle cx="310" cy="86" r="6" fill="#22C55E"/>
+            <rect x="330" y="68" width="185" height="32" rx="4" fill="#1B1D1C" stroke="#2D302E"/>
+            <text x="344" y="88" fill="#F3F2EE" font-family="IBM Plex Mono, monospace" font-size="11">PEAK CARRIER · FM MOD</text>
+            <text x="40" y="318" fill="#8A8C88" font-family="IBM Plex Mono, monospace" font-size="11">WIDEBAND RF MONITORING · ${freq}</text>
+          </svg>
+        `
+      };
+      return visuals[type] || visuals.repeater;
+    }
+
+    // Render 2x2 Field Work Grid
+    const fieldWorkGrid = document.getElementById('fieldWorkGrid');
+    const visibleProjects = SITE_CONFIG.fieldProjects.filter(p => !p.hiddenInMainGrid);
+    fieldWorkGrid.innerHTML = visibleProjects.map((proj, idx) => `
+      <article onclick="openBuildModal('${proj.id}')" class="group cursor-pointer ${idx % 2 === 1 ? 'md:mt-10' : ''}">
+        <div class="w-full aspect-[16/9] rounded-lg overflow-hidden border border-hairline bg-[#111211] group-hover:border-[#9D5CFF] transition-colors">
+          ${createTechnicalArtworkSVG(proj.artType, proj.freq)}
+        </div>
+        <div class="mt-4 flex items-center justify-between gap-2 font-mono text-[10px] tracking-widest uppercase text-muted">
+          <span>${proj.tag}</span>
+          <span>${proj.freq}</span>
+        </div>
+        <h3 class="text-xl sm:text-2xl font-bold tracking-tight mt-1.5 group-hover:text-[#9D5CFF] transition-colors">
+          ${proj.title}
+        </h3>
+        <p class="text-sm text-muted leading-relaxed mt-1.5 max-w-lg">
+          ${proj.subtitle}
+        </p>
+      </article>
+    `).join('');
+
+    // Render Section 04 Labs Grid
+    const labsGrid = document.getElementById('labsGrid');
+    labsGrid.innerHTML = SITE_CONFIG.labs.map(lab => `
+      <article onclick="openLabModal('${lab.id}')" class="card-panel border border-hairline hover:border-[#9D5CFF] rounded-lg p-6 transition-colors cursor-pointer group flex flex-col justify-between">
+        <div>
+          <div class="flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted mb-4">
+            <span class="text-[#9D5CFF]">${lab.category}</span>
+            <span>${lab.year}</span>
+          </div>
+          <h3 class="text-xl font-bold tracking-tight group-hover:text-[#9D5CFF] transition-colors">
+            ${lab.title} →
+          </h3>
+          <p class="text-sm text-muted leading-relaxed mt-2.5">
+            ${lab.summary}
+          </p>
+        </div>
+        <div class="mt-6 pt-4 border-t border-hairline font-mono text-[10px] tracking-widest uppercase text-muted">
+          OPEN LAB SPEC
+        </div>
+      </article>
+    `).join('');
+
+    // Render Section 05 Logbook Rows
+    const logbookList = document.getElementById('logbookList');
+    logbookList.innerHTML = SITE_CONFIG.logbook.map(entry => `
+      <article onclick="openLogModal('${entry.id}')" class="py-6 border-b border-hairline grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-6 items-baseline hover:bg-[#141615]/60 px-2 -mx-2 rounded transition-colors cursor-pointer group">
+        <div class="md:col-span-2 font-mono text-[11px] tracking-wider uppercase text-muted">
+          ${entry.date}
+        </div>
+        <div class="md:col-span-8">
+          <h3 class="text-lg sm:text-xl font-bold tracking-tight group-hover:text-[#9D5CFF] transition-colors">
+            ${entry.title}
+          </h3>
+          <p class="text-xs sm:text-sm text-muted mt-1 leading-relaxed">
+            ${entry.summary}
+          </p>
+        </div>
+        <div class="md:col-span-2 md:text-right font-mono text-[11px] tracking-wider uppercase text-muted">
+          ${entry.readTime}
+        </div>
+      </article>
+    `).join('');
+
+    // Render Section 06 Social Media Stacked List (ALL 6 Accounts)
+    const socialsList = document.getElementById('socialsList');
+    socialsList.innerHTML = SITE_CONFIG.socials.map(soc => `
+      <a href="${soc.url}" target="_blank" rel="noopener noreferrer" class="py-4 border-b border-hairline flex items-center justify-between group hover:text-[#9D5CFF] transition-colors">
+        <div class="flex items-center gap-4">
+          <span class="font-mono text-xs tracking-widest uppercase font-semibold">${soc.name}</span>
+          <span class="font-mono text-xs text-muted">(${soc.handle})</span>
+        </div>
+        <span class="font-mono text-sm text-muted group-hover:text-[#9D5CFF] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" aria-hidden="true">↗</span>
+      </a>
+    `).join('');
+
+    /**
+     * ========================================================================
+     * 7. MODALS: DETAIL BUILD / LAB / LOGBOOK READER, SEARCH & QUICK MESSAGE
+     * ========================================================================
+     */
+    const detailModal = document.getElementById('detailModal');
+    const detailEyebrow = document.getElementById('detailEyebrow');
+    const detailTitle = document.getElementById('detailTitle');
+    const detailBody = document.getElementById('detailBody');
+
+    function openBuildModal(id) {
+      const item = SITE_CONFIG.fieldProjects.find(p => p.id === id);
+      if (!item) return;
+      detailEyebrow.textContent = `FIELD BUILD · ${item.freq}`;
+      detailTitle.textContent = item.title;
+      detailBody.innerHTML = `
+        <p class="text-[#F3F2EE] font-medium">${item.subtitle}</p>
+        <div class="border border-[#232523] rounded-lg p-4 bg-[#0D0E0D] space-y-2.5">
+          <p class="font-mono text-[10px] tracking-widest uppercase text-[#9D5CFF]">TECHNICAL SPECIFICATIONS</p>
+          <ul class="space-y-2 text-xs sm:text-sm text-[#D4D3CE]">
+            ${item.specs.map(s => `<li class="flex items-start gap-2.5"><span class="text-[#9D5CFF]">•</span><span>${s}</span></li>`).join('')}
+          </ul>
+        </div>
+      `;
+      detailModal.classList.remove('hidden');
+    }
+
+    function openLabModal(id) {
+      const lab = SITE_CONFIG.labs.find(l => l.id === id);
+      if (!lab) return;
+      detailEyebrow.textContent = `${lab.category} · ${lab.year}`;
+      detailTitle.textContent = lab.title;
+      detailBody.innerHTML = `
+        <p class="text-[#F3F2EE] font-medium">${lab.summary}</p>
+        <p class="text-[#8A8C88]">${lab.details}</p>
+      `;
+      detailModal.classList.remove('hidden');
+    }
+
+    function openLogModal(id) {
+      const entry = SITE_CONFIG.logbook.find(e => e.id === id);
+      if (!entry) return;
+      detailEyebrow.textContent = `${entry.date} · ${entry.readTime}`;
+      detailTitle.textContent = entry.title;
+      detailBody.innerHTML = entry.content.map(p => `<p>${p}</p>`).join('');
+      detailModal.classList.remove('hidden');
+    }
+
+    document.getElementById('closeDetailBtn').addEventListener('click', () => detailModal.classList.add('hidden'));
+    detailModal.addEventListener('click', (e) => {
+      if (e.target === detailModal) detailModal.classList.add('hidden');
+    });
+
+    // Quick Message Modal
+    const messageModal = document.getElementById('messageModal');
+    function openMessageModal() {
+      messageModal.classList.remove('hidden');
+    }
+    document.getElementById('closeMessageBtn').addEventListener('click', () => messageModal.classList.add('hidden'));
+    messageModal.addEventListener('click', (e) => {
+      if (e.target === messageModal) messageModal.classList.add('hidden');
+    });
+
+    document.getElementById('quickMessageForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('msgName').value.trim();
+      const topic = document.getElementById('msgTopic').value.trim();
+      const body = document.getElementById('msgBody').value.trim();
+      const text = encodeURIComponent(`Halo @peodyepod,\nDari: ${name}\nTopik: ${topic}\n\n${body}`);
+      window.open(`https://t.me/${SITE_CONFIG.profile.telegramHandle}?text=${text}`, '_blank', 'noopener,noreferrer');
+      messageModal.classList.add('hidden');
+    });
+
+    // Copy @peodyepod Handle Button
+    document.getElementById('copyHandleBtn').addEventListener('click', () => {
+      const temp = document.createElement('input');
+      temp.value = '@peodyepod';
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+
+      const toast = document.getElementById('copyToast');
+      toast.textContent = 'COPIED: @peodyepod';
+      setTimeout(() => { toast.textContent = ''; }, 2000);
+    });
+
+    // Command Palette Search Modal (Ctrl+K / Cmd+K)
+    const searchModal = document.getElementById('searchModal');
+    const searchInput = document.getElementById('searchInput');
+    const searchResults = document.getElementById('searchResults');
+
+    const searchableItems = [
+      ...SITE_CONFIG.fieldProjects.map(p => ({ type: 'BUILD', title: p.title, meta: p.freq, action: () => openBuildModal(p.id) })),
+      ...SITE_CONFIG.labs.map(l => ({ type: 'LAB', title: l.title, meta: l.category, action: () => openLabModal(l.id) })),
+      ...SITE_CONFIG.logbook.map(e => ({ type: 'LOG', title: e.title, meta: e.date, action: () => openLogModal(e.id) })),
+      ...SITE_CONFIG.socials.map(s => ({ type: 'SOCIAL', title: `${s.name} (${s.handle})`, meta: s.url, action: () => window.open(s.url, '_blank', 'noopener,noreferrer') }))
+    ];
+
+    function renderSearchResults(query = '') {
+      const q = query.toLowerCase().trim();
+      const matches = searchableItems.filter(item =>
+        item.title.toLowerCase().includes(q) || item.meta.toLowerCase().includes(q) || item.type.toLowerCase().includes(q)
+      );
+
+      if (matches.length === 0) {
+        searchResults.innerHTML = `<div class="p-4 font-mono text-xs text-[#8A8C88]">NO MATCH FOUND FOR "${query}"</div>`;
+        return;
+      }
+
+      searchResults.innerHTML = matches.map((item, idx) => `
+        <button type="button" data-search-idx="${idx}" class="search-result-btn w-full px-4 py-3 text-left hover:bg-[#1D201E] flex items-center justify-between gap-4 transition-colors cursor-pointer">
+          <div>
+            <span class="font-mono text-[10px] text-[#9D5CFF] mr-2">[${item.type}]</span>
+            <span class="text-sm font-medium text-[#F3F2EE]">${item.title}</span>
+          </div>
+          <span class="font-mono text-[10px] text-[#8A8C88] shrink-0">${item.meta}</span>
+        </button>
+      `).join('');
+
+      searchResults.querySelectorAll('.search-result-btn').forEach((btn, idx) => {
+        btn.addEventListener('click', () => {
+          searchModal.classList.add('hidden');
+          matches[idx].action();
+        });
+      });
+    }
+
+    function openSearchModal() {
+      searchModal.classList.remove('hidden');
+      searchInput.value = '';
+      renderSearchResults('');
+      setTimeout(() => searchInput.focus(), 40);
+    }
+
+    document.getElementById('openSearchBtn').addEventListener('click', openSearchModal);
+    document.getElementById('closeSearchBtn').addEventListener('click', () => searchModal.classList.add('hidden'));
+    searchModal.addEventListener('click', (e) => {
+      if (e.target === searchModal) searchModal.classList.add('hidden');
+    });
+    searchInput.addEventListener('input', (e) => renderSearchResults(e.target.value));
+
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        openSearchModal();
+      } else if (e.key === 'Escape') {
+        searchModal.classList.add('hidden');
+        detailModal.classList.add('hidden');
+        messageModal.classList.add('hidden');
+      }
+    });
+  </script>
+</body>
+
+</html>
