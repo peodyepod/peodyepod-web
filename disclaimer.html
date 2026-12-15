@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>Disclaimer — peodyepod</title>
+  <meta name="description" content="Disclaimer — peodyepod.my.id" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M4 17.5 C7.5 11, 11.5 11, 16 16 C20.5 21, 24.5 21, 28 14.5' fill='none' stroke='%23FFFFFF' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Plus Jakarta Sans, IBM Plex Mono & Chakra Petch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            mono: ['"IBM Plex Mono"', 'monospace'],
+            display: ['"Chakra Petch"', '"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #0A0B0A;
+      --nav-bg: #0A0B0A;
+      --ink: #EAE9E4;
+      --muted: #848784;
+      --subtle: #5C5F5C;
+      --border: #1C1E1C;
+      --btn-sec-border: #262927;
+      --btn-sec-hover: #141615;
+      --accent: #B44CE8;
+      --accent-hover: #C264F2;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F4F3EF;
+      --nav-bg: #F4F3EF;
+      --ink: #111211;
+      --muted: #5C5E5B;
+      --subtle: #787A77;
+      --border: #DCDAD3;
+      --btn-sec-border: #C9C7BF;
+      --btn-sec-hover: #EAE8E1;
+      --accent: #9D5CFF;
+      --accent-hover: #8B44F5;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.25s ease, color 0.25s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .nav-bar {
+      background-color: var(--nav-bg);
+      border-bottom: 1px solid var(--border);
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .footer-bar {
+      border-top: 1px solid var(--border);
+      transition: border-color 0.25s ease;
+    }
+
+    .inline-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.16s ease;
+    }
+    .inline-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .toc-link {
+      color: var(--subtle);
+      transition: color 0.16s ease;
+    }
+    .toc-link:hover,
+    .toc-link.is-active {
+      color: var(--ink);
+    }
+    .toc-link.is-active::before {
+      content: "~ ";
+      color: var(--accent);
+    }
+
+    .legal-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.75rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .legal-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .legal-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    @keyframes navBlockCursorBlink {
+      0%, 49% { opacity: 1; }
+      50%, 100% { opacity: 0; }
+    }
+    .nav-block-cursor {
+      display: inline-block;
+      width: 0.48em;
+      height: 1.02em;
+      background-color: var(--ink);
+      margin-left: 2px;
+      vertical-align: -0.14em;
+      border-radius: 0.5px;
+      transition: opacity 0.12s ease, background-color 0.25s ease;
+    }
+    .nav-block-cursor.is-idle {
+      animation: navBlockCursorBlink 1.05s steps(1, end) infinite;
+    }
+    .nav-block-cursor.is-typing {
+      animation: none;
+      opacity: 1;
+    }
+    .nav-block-cursor.is-hidden {
+      animation: none;
+      opacity: 0;
+    }
+  </style>
+</head>
+<body class="selection:bg-[#B44CE8] selection:text-[#0A0B0A]">
+  <!-- TOP STICKY NAVBAR -->
+  <header class="nav-bar sticky top-0 z-30">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-14 h-12 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-7">
+        <a id="navBrandAnchor" href="/" class="inline-flex items-center group" title="Back to peodyepod.my.id">
+          <svg class="w-5 h-3.5 shrink-0 transition-colors group-hover:text-[#B44CE8]" viewBox="0 0 22 14" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="6" width="2" height="2"/><rect x="2" y="4" width="2" height="2"/><rect x="4" y="2" width="2" height="2"/>
+            <rect x="6" y="2" width="2" height="2"/><rect x="8" y="4" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/>
+            <rect x="12" y="8" width="2" height="2"/><rect x="14" y="10" width="2" height="2"/><rect x="16" y="10" width="2" height="2"/>
+            <rect x="18" y="8" width="2" height="2"/><rect x="20" y="6" width="2" height="2"/>
+          </svg>
+          <span id="navBrandWordWrap" class="inline-flex items-center ml-2.5 overflow-hidden whitespace-nowrap font-bold tracking-tight text-sm sm:text-[15px]">
+            <span id="navBrandText">peodyepod</span><span id="navBrandCursor" class="nav-block-cursor is-idle" aria-hidden="true"></span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 font-mono text-[10.5px] tracking-[0.14em] uppercase" style="color: var(--muted);">
+          <a href="/#work" class="hover:text-[#B44CE8] transition-colors">WORK</a>
+          <a href="/#labs" class="hover:text-[#B44CE8] transition-colors">LAB</a>
+          <a href="/#logbook" class="hover:text-[#B44CE8] transition-colors">LOGBOOK</a>
+          <a href="/#about" class="hover:text-[#B44CE8] transition-colors">ABOUT</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-3.5 sm:gap-5 font-mono text-[10.5px] tracking-[0.14em] uppercase">
+        <span id="navClock" class="hidden sm:inline-block tabular-nums font-semibold">00:00</span>
+
+        <span class="hidden lg:inline-flex items-center gap-2" style="color: var(--muted);">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#B44CE8]"></span>
+          <span>PATI · UTC+7</span>
+        </span>
+
+        <!-- Minimalist Dark / Light Switch -->
+        <button id="themeToggleBtn" type="button" aria-label="Toggle dark or light theme" class="inline-flex items-center gap-2 cursor-pointer select-none" style="color: var(--muted);">
+          <span>DARK</span>
+          <span class="relative inline-flex items-center w-7 h-3.5 p-0.5 border" style="border-color: var(--btn-sec-border);">
+            <span id="themeKnob" class="w-2.5 h-2 bg-current transition-transform duration-200 translate-x-0"></span>
+          </span>
+          <span>LIGHT</span>
+        </button>
+
+        <a href="/#contact" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1 border hover:border-[#B44CE8] transition-colors text-[10px]" style="border-color: var(--btn-sec-border);">
+          <span>GET IN TOUCH</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LEGAL CONTENT -->
+  <main class="flex-1">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-14 pt-10 sm:pt-14 pb-20 sm:pb-28">
+      <!-- Back Link -->
+      <a href="/" class="inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.14em] uppercase mb-8 hover:text-[#B44CE8] transition-colors" style="color: var(--muted);">
+        <span aria-hidden="true">←</span>
+        <span>BACK</span>
+      </a>
+
+      <!-- Header -->
+      <p class="font-mono text-[11px] tracking-[0.16em] uppercase mb-3" style="color: var(--subtle);">
+        LEGAL
+      </p>
+
+      <h1 class="text-4xl sm:text-[3.75rem] font-extrabold tracking-tight leading-[1.04] mb-5">
+        Disclaimer
+      </h1>
+
+      <p class="italic text-base sm:text-[1.15rem] leading-relaxed max-w-[35rem] mb-9" style="color: var(--muted);">
+        A personal portfolio and technical archive. Independent concepts and redesigns are explorations, not commissioned by the referenced brands. All code, hardware notes, and experiments are shared as-is.
+      </p>
+
+      <!-- Last Updated Box -->
+      <div class="border-t mb-12 sm:mb-16" style="border-color: var(--border);">
+        <div class="inline-block border-x border-b px-5 py-3.5 min-w-[200px]" style="border-color: var(--border);">
+          <div class="font-mono text-[9.5px] tracking-[0.15em] uppercase mb-1" style="color: var(--subtle);">
+            LAST UPDATED
+          </div>
+          <div class="text-xs sm:text-[13px] font-medium">
+            15 Dec 2026
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Content + Sticky TOC -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-12 lg:gap-16 items-start">
+        <article class="max-w-[64ch] text-[15px] sm:text-[15.5px] leading-[1.78]" style="color: var(--muted);">
+          <section id="overview" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Disclaimer
+            </h2>
+            <p class="mb-4">
+              This website is operated by <strong style="color: var(--ink);">Feodi Iswha Widi</strong> (&ldquo;Feodi&rdquo;, &ldquo;peodyepod&rdquo;, &ldquo;I&rdquo;, or &ldquo;me&rdquo;) and is accessible at <a href="/" class="inline-link">peodyepod.my.id</a> (&ldquo;this website&rdquo;). It exists to document my personal projects, design explorations, software builds, and technical logbooks.
+            </p>
+            <p>
+              Viewing this website, reading a case study or logbook entry, or contacting me via email does not by itself create a client, employment, consulting, or partnership relationship.
+            </p>
+          </section>
+
+          <section id="portfolio-concepts" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Portfolio &amp; Independent Concepts
+            </h2>
+            <p class="mb-4">
+              All case studies, prototypes, and logbook entries are shared for informational, educational, and portfolio purposes only.
+            </p>
+            <p>
+              Unless explicitly labeled as commissioned work, any brand, interface, or product referenced under <strong style="color: var(--ink);">Work</strong> or <strong style="color: var(--ink);">Lab</strong> represents an independent exploration &mdash; not commissioned by, affiliated with, endorsed by, or representing the official roadmap of the referenced organization.
+            </p>
+          </section>
+
+          <section id="experiments" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Hardware, RF &amp; Software Experiments
+            </h2>
+            <p class="mb-4">
+              Notes published under <strong style="color: var(--ink);">Lab</strong> and <strong style="color: var(--ink);">Logbook</strong> document personal experiments involving source code, Linux builds, microcontrollers, antenna modeling, open-source transceiver firmware, and radio frequency (RF) signal processing.
+            </p>
+            <p>
+              Replicating hardware modifications, firmware flashes, or RF transmissions carries inherent technical and legal risks. You are solely responsible for verifying hardware safety and complying with local telecommunications regulations and amateur radio licensing rules before attempting any build or transmission.
+            </p>
+          </section>
+
+          <section id="ip-links" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Intellectual Property &amp; External Links
+            </h2>
+            <p class="mb-4">
+              Unless governed by an explicit open-source license in a linked repository, original text, code snippets, diagrams, and visual designs on this website belong to Feodi Iswha Widi. Third-party trademarks, logos, and product names remain the property of their respective owners.
+            </p>
+            <p>
+              This website links to external platforms and repositories (such as GitHub, Cloudflare, and Spotify) that operate independently. I am not responsible for their content, availability, or policies.
+            </p>
+          </section>
+
+          <section id="warranty-liability" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              No Warranty &amp; Limitation of Liability
+            </h2>
+            <p class="mb-4">
+              All content, code, and documentation on this website are provided on an &ldquo;as is&rdquo; and &ldquo;as available&rdquo; basis without warranties of any kind regarding accuracy, completeness, or uninterrupted availability.
+            </p>
+            <p>
+              To the fullest extent permitted by applicable law, I shall not be liable for any direct, indirect, incidental, or consequential damages, hardware malfunctions, or losses resulting from the use of or reliance on information published on this website.
+            </p>
+          </section>
+
+          <section id="privacy-law" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Privacy &amp; Governing Law
+            </h2>
+            <p class="mb-4">
+              This static website uses your browser&rsquo;s <code class="font-mono text-xs px-1.5 py-0.5 border" style="border-color: var(--border); color: var(--ink);">localStorage</code> solely to remember your <strong style="color: var(--ink);">DARK</strong> or <strong style="color: var(--ink);">LIGHT</strong> theme preference, while hosting providers (GitHub Pages and Cloudflare) process standard edge access logs. Personal data handling follows Indonesia&rsquo;s Law No. 27 of 2022 on Personal Data Protection (UU PDP). For full details, see the <a href="/privacy" class="inline-link">Privacy Policy</a> and <a href="/tos" class="inline-link">Terms of Use</a>.
+            </p>
+            <p>
+              This disclaimer is governed by the laws of the Republic of Indonesia.
+            </p>
+          </section>
+
+          <section id="contact" class="scroll-mt-24">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Contact
+            </h2>
+            <p class="mb-2">
+              For questions regarding this website, its projects, or the information presented here:
+            </p>
+            <p>
+              <a href="mailto:contact@peodyepod.my.id" class="inline-link">contact@peodyepod.my.id</a><br />
+              <span>Pati, Indonesia</span>
+            </p>
+          </section>
+        </article>
+
+        <aside aria-label="Page navigation" class="lg:sticky lg:top-24 font-mono text-[10.5px] tracking-[0.06em]">
+          <div class="uppercase tracking-[0.15em] mb-3" style="color: var(--subtle);">
+            ON THIS PAGE
+          </div>
+          <ul class="space-y-1 mb-7">
+              <li><a href="#overview" class="toc-link block py-1 leading-snug">Disclaimer</a></li>
+              <li><a href="#portfolio-concepts" class="toc-link block py-1 leading-snug">Portfolio & Independent Concepts</a></li>
+              <li><a href="#experiments" class="toc-link block py-1 leading-snug">Hardware, RF & Software Experiments</a></li>
+              <li><a href="#ip-links" class="toc-link block py-1 leading-snug">Intellectual Property & External Links</a></li>
+              <li><a href="#warranty-liability" class="toc-link block py-1 leading-snug">No Warranty & Limitation of Liability</a></li>
+              <li><a href="#privacy-law" class="toc-link block py-1 leading-snug">Privacy & Governing Law</a></li>
+              <li><a href="#contact" class="toc-link block py-1 leading-snug">Contact</a></li>
+          </ul>
+
+          <div class="border-t pt-5" style="border-color: var(--border);">
+            <div class="uppercase tracking-[0.15em] mb-2.5" style="color: var(--subtle);">
+              ALSO HERE
+            </div>
+            <div class="space-y-1 uppercase tracking-[0.12em]">
+              <a href="/privacy" class="flex items-center justify-between py-1.5 hover:text-[#B44CE8] transition-colors" style="color: var(--muted);">
+                <span>PRIVACY</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="/tos" class="flex items-center justify-between py-1.5 hover:text-[#B44CE8] transition-colors" style="color: var(--muted);">
+                <span>TOS</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- MINIMALIST SINGLE-ROW FOOTER -->
+  <footer class="footer-bar">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--subtle);">
+      <div>
+        © 2026 FEODI ISWHA WIDI &nbsp;·&nbsp; PATI, ID &nbsp;·&nbsp; LOCAL TIME <span id="footerClock" class="tabular-nums">00:00 WIB</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="/disclaimer" class="text-[#B44CE8] transition-colors">DISCLAIMER</a>
+        <a href="/privacy" class="hover:text-[#B44CE8] transition-colors">PRIVACY</a>
+        <a href="/tos" class="hover:text-[#B44CE8] transition-colors">TOS</a>
+        <a href="/" class="hover:text-[#B44CE8] transition-colors">PEODYEPOD.MY.ID</a>
+      </div>
+    </div>
+  </footer>
+  <script>
+    // Scroll-Down & Scroll-Up Typewriter Wordmark Animation
+    (function initScrollBrandWordmark() {
+      const brandWordWrap = document.getElementById('navBrandWordWrap');
+      const brandTextEl = document.getElementById('navBrandText');
+      const brandCursorEl = document.getElementById('navBrandCursor');
+      if (!brandWordWrap || !brandTextEl || !brandCursorEl) return;
+
+      const FULL_WORD = 'peodyepod';
+      const TOTAL_LEN = FULL_WORD.length;
+      const STEP_MS = 38;
+
+      let currentLen = TOTAL_LEN;
+      let targetLen = TOTAL_LEN;
+      let lastScrollY = window.scrollY || window.pageYOffset || 0;
+      let stepTimer = null;
+
+      function renderState(isMoving) {
+        brandTextEl.textContent = FULL_WORD.slice(0, currentLen);
+        brandWordWrap.style.marginLeft = (currentLen === 0 && !isMoving) ? '0px' : '0.625rem';
+
+        brandCursorEl.classList.remove('is-idle', 'is-typing', 'is-hidden');
+        if (isMoving) {
+          brandCursorEl.classList.add('is-typing');
+        } else if (currentLen === 0) {
+          brandCursorEl.classList.add('is-hidden');
+        } else {
+          brandCursorEl.classList.add('is-idle');
+        }
+      }
+
+      function animateToTarget() {
+        if (stepTimer) return;
+        stepTimer = setInterval(() => {
+          if (currentLen === targetLen) {
+            clearInterval(stepTimer);
+            stepTimer = null;
+            renderState(false);
+            return;
+          }
+          currentLen += currentLen < targetLen ? 1 : -1;
+          renderState(true);
+        }, STEP_MS);
+      }
+
+      function setExpanded(expanded) {
+        const nextTarget = expanded ? TOTAL_LEN : 0;
+        if (nextTarget === targetLen) return;
+        targetLen = nextTarget;
+        animateToTarget();
+      }
+
+      if (lastScrollY > 24) {
+        currentLen = 0;
+        targetLen = 0;
+      }
+      renderState(false);
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        const delta = y - lastScrollY;
+        lastScrollY = y;
+
+        if (y <= 20) {
+          setExpanded(true);
+        } else if (delta > 5) {
+          setExpanded(false);
+        } else if (delta < -5) {
+          setExpanded(true);
+        }
+      }, { passive: true });
+
+      // Fallback for short pages without vertical scrollbar (e.g. 404 on tall viewports)
+      let touchStartY = 0;
+      window.addEventListener('wheel', (e) => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 8) {
+          if (e.deltaY > 8) setExpanded(false);
+          else if (e.deltaY < -8) setExpanded(true);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 8 && e.touches && e.touches[0]) {
+          const dy = touchStartY - e.touches[0].clientY;
+          if (dy > 14) setExpanded(false);
+          else if (dy < -14) setExpanded(true);
+        }
+      }, { passive: true });
+    })();
+
+    // 1. Live WIB Clock
+    function updateClock() {
+      const now = new Date();
+      const hhmm = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false
+      }).format(now);
+
+      const navClock = document.getElementById('navClock');
+      const footerClock = document.getElementById('footerClock');
+      if (navClock) navClock.textContent = hhmm;
+      if (footerClock) footerClock.textContent = `${hhmm} WIB`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    // 2. Dark / Light Theme Switch (synced across all pages)
+    (function initTheme() {
+      const html = document.documentElement;
+      const btn = document.getElementById('themeToggleBtn');
+      const knob = document.getElementById('themeKnob');
+      const KEYS = ['peodyepod_theme', 'peodyepod_404_theme'];
+
+      function applyTheme(t) {
+        html.setAttribute('data-theme', t);
+        if (knob) {
+          knob.style.transform = t === 'light' ? 'translateX(12px)' : 'translateX(0px)';
+        }
+        for (const k of KEYS) {
+          try { localStorage.setItem(k, t); } catch (e) {}
+        }
+      }
+
+      let initial = 'dark';
+      for (const k of KEYS) {
+        try {
+          const saved = localStorage.getItem(k);
+          if (saved === 'light' || saved === 'dark') {
+            initial = saved;
+            break;
+          }
+        } catch (e) {}
+      }
+      applyTheme(initial);
+
+      if (btn) {
+        btn.addEventListener('click', () => {
+          const next = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+          applyTheme(next);
+        });
+      }
+    })();
+
+    // 3. Scroll-Spy for "ON THIS PAGE" Sidebar
+    (function initTocSpy() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+
+      const sections = links
+        .map(link => {
+          const id = link.getAttribute('href')?.slice(1);
+          const el = id ? document.getElementById(id) : null;
+          return el ? { link, el } : null;
+        })
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach(l => {
+          l.classList.toggle('is-active', l.getAttribute('href') === `#${id}`);
+        });
+      }
+
+      if (sections[0]) setActive(sections[0].el.id);
+
+      const observer = new IntersectionObserver(
+        entries => {
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+      );
+
+      sections.forEach(s => observer.observe(s.el));
+    })();
+  </script>
+</body>
+</html>
