@@ -1,0 +1,1250 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <title>Privacy Policy — peodyepod</title>
+  <meta name="description" content="Privacy Policy — peodyepod.my.id" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0C0E0D" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230C0E0D'/%3E%3Cpath d='M4 17.5 C7.5 11, 11.5 11, 16 16 C20.5 21, 24.5 21, 28 14.5' fill='none' stroke='%239D5CFF' stroke-width='3.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Font: Plus Jakarta Sans, IBM Plex Mono & Chakra Petch -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@700&family=IBM+Plex+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS (CDN) + konfigurasi persis website utama -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="assets/js/tailwind-config.js"></script>
+  <script>
+    if (window.tailwind) {
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+              mono: ['"IBM Plex Mono"', 'monospace'],
+              display: ['"Chakra Petch"', '"Plus Jakarta Sans"', 'sans-serif'],
+            },
+            colors: {
+              accent: 'rgb(var(--accent-rgb) / <alpha-value>)',
+            },
+          },
+        },
+      };
+    }
+  </script>
+
+  <!-- Gaya situs utama -->
+  <link rel="stylesheet" href="assets/css/styles.css" />
+
+  <style>
+    :root {
+      --accent-rgb: 157 92 255;
+      --accent: rgb(var(--accent-rgb));
+      --accent-hover: color-mix(in srgb, var(--accent) 80%, white);
+      --green: #22C55E;
+
+      --bg: #0D0E0D;
+      --ink: #F3F2EE;
+      --muted: #8A8C88;
+      --subtle: #686966;
+      --border: #232523;
+      --btn-sec-border: #262927;
+      --btn-sec-hover: #141615;
+    }
+
+    html[data-theme="light"] {
+      --bg: #F5F4F0;
+      --ink: #111211;
+      --muted: #5C5E5B;
+      --subtle: #686966;
+      --border: #DCDAD3;
+      --btn-sec-border: #C9C7BF;
+      --btn-sec-hover: #EAE8E1;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg);
+      color: var(--ink);
+      overflow-x: hidden;
+      transition: background-color 0.35s ease, color 0.35s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    /* Scrollbar & Focus persis styles.css website utama */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 2px;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #0D0E0D; }
+    ::-webkit-scrollbar-thumb { background: #2D302E; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+    .footer-bar {
+      border-top: 1px solid var(--border);
+      transition: border-color 0.25s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--accent);
+      color: #0D0E0D;
+      font-weight: 600;
+      border-radius: 2px;
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--btn-sec-border);
+      border-radius: 2px;
+      transition: border-color 0.16s ease, background-color 0.16s ease, transform 0.16s ease;
+    }
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      background-color: var(--btn-sec-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-accent {
+      background-color: var(--accent);
+      color: #0D0E0D;
+      font-weight: 600;
+      border-radius: 9999px;
+      transition: transform 0.18s ease, background-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .btn-accent:hover {
+      background-color: var(--accent-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 8px 24px rgb(var(--accent-rgb) / 0.28);
+    }
+
+    /* Gaya khusus halaman legal */
+    .inline-link {
+      color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      transition: color 0.16s ease;
+    }
+    .inline-link:hover {
+      color: var(--accent-hover);
+    }
+
+    .toc-link {
+      color: var(--subtle);
+      transition: color 0.16s ease;
+    }
+    .toc-link:hover,
+    .toc-link.is-active {
+      color: var(--ink);
+    }
+    .toc-link.is-active::before {
+      content: "~ ";
+      color: var(--accent);
+    }
+
+    .legal-list {
+      list-style: none;
+      padding-left: 0;
+      margin: 0.75rem 0 1.25rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+    }
+    .legal-list li {
+      position: relative;
+      padding-left: 1.15rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .legal-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    /* Kursor blok pada wordmark navbar persis styles.css & 404.html */
+    .nav-block-cursor {
+      display: inline-block;
+      width: 2.5px;
+      height: 1.05em;
+      background-color: #F3F0E8;
+      margin-left: 2px;
+      vertical-align: -0.14em;
+      border-radius: 0.5px;
+      transition: opacity 0.18s ease, background-color 0.2s ease;
+    }
+    .nav-block-cursor.is-idle { animation: navBlockCursorBlink 1.05s steps(1, end) infinite; }
+    .nav-block-cursor.is-typing { animation: none; opacity: 1; background-color: var(--accent); }
+    .nav-block-cursor.is-hidden { animation: none; opacity: 0; }
+
+    @keyframes navBlockCursorBlink {
+      0%, 48% { opacity: 1; }
+      50%, 100% { opacity: 0.14; }
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-accent selection:text-[#0D0E0D]">
+  <!-- STICKY TELEMETRY NAVBAR -->
+  <header class="sticky top-0 z-40 bg-[#0C0E0D] text-[#F3F0E8] border-b border-[#242826]">
+    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-12 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-6">
+        <a id="navBrandAnchor" href="/" title="Back to peodyepod.my.id" class="flex items-center text-[#F3F0E8] group transition-opacity duration-300">
+          <svg class="w-5 h-3.5 text-[#F3F0E8] group-hover:text-accent transition-colors shrink-0" viewBox="0 0 22 14" fill="currentColor" aria-hidden="true">
+            <rect x="0" y="6" width="2" height="2"/><rect x="2" y="4" width="2" height="2"/><rect x="4" y="2" width="2" height="2"/>
+            <rect x="6" y="2" width="2" height="2"/><rect x="8" y="4" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/>
+            <rect x="12" y="8" width="2" height="2"/><rect x="14" y="10" width="2" height="2"/><rect x="16" y="10" width="2" height="2"/>
+            <rect x="18" y="8" width="2" height="2"/><rect x="20" y="6" width="2" height="2"/>
+          </svg>
+          <span id="navBrandWordWrap" class="inline-flex items-center ml-2.5 overflow-hidden whitespace-nowrap font-bold tracking-tight text-sm sm:text-base text-[#F3F0E8]">
+            <span id="navBrandText">peodyepod</span><span id="navBrandCursor" class="nav-block-cursor is-idle" aria-hidden="true"></span>
+          </span>
+        </a>
+
+        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 font-mono text-[11px] tracking-widest uppercase text-[#9CA39E]">
+          <a href="/#work" class="hover:text-[#F3F0E8] transition-colors">WORK</a>
+          <a href="/#labs" class="hover:text-[#F3F0E8] transition-colors">LAB</a>
+          <a href="/#logbook" class="hover:text-[#F3F0E8] transition-colors">LOGBOOK</a>
+          <a href="/#about" class="hover:text-[#F3F0E8] transition-colors">ABOUT</a>
+        </nav>
+      </div>
+
+      <div class="flex items-center gap-2.5 sm:gap-4 font-mono text-[11px] tracking-wider uppercase">
+        <button id="openSearchBtn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors cursor-pointer" title="Search work, logbook, pages and actions (Press / or Ctrl+K)">
+          <span>SEARCH</span>
+        </button>
+
+        <span id="navClock" class="hidden sm:inline-block text-[#8E9590] tabular-nums">00:00</span>
+
+        <div role="group" aria-label="Theme Switcher" class="inline-flex items-center bg-[#151817] border border-[#2E3330] rounded-[3px] overflow-hidden text-[10px]">
+          <button type="button" data-theme-choice="dark" class="theme-btn px-2 py-1 font-semibold bg-accent text-white transition-colors cursor-pointer">DARK</button>
+          <button type="button" data-theme-choice="light" class="theme-btn px-2 py-1 text-[#8E9590] hover:text-[#F3F0E8] transition-colors cursor-pointer">LIGHT</button>
+        </div>
+
+        <a href="/#contact" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors">
+          <span>GET IN TOUCH</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN LEGAL CONTENT -->
+  <main class="flex-1">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-14 pt-10 sm:pt-14 pb-20 sm:pb-28">
+      <!-- Back Link -->
+      <a href="/" class="inline-flex items-center gap-2 font-mono text-[10.5px] tracking-[0.14em] uppercase mb-8 hover:text-[#B44CE8] transition-colors" style="color: var(--muted);">
+        <span aria-hidden="true">←</span>
+        <span>BACK</span>
+      </a>
+
+      <!-- Header -->
+      <p class="font-mono text-[11px] tracking-[0.16em] uppercase mb-3" style="color: var(--subtle);">
+        LEGAL
+      </p>
+
+      <h1 class="text-4xl sm:text-[3.75rem] font-extrabold tracking-tight leading-[1.04] mb-5">
+        Privacy Policy
+      </h1>
+
+      <p class="italic text-base sm:text-[1.15rem] leading-relaxed max-w-[35rem] mb-9" style="color: var(--muted);">
+        No cookies, no analytics, no ads, no tracking. The only data collected is what you send me directly, plus standard edge logs from my hosting providers. Your info is used only to respond to you — never sold or shared.
+      </p>
+
+      <!-- Last Updated Box -->
+      <div class="border-t mb-12 sm:mb-16" style="border-color: var(--border);">
+        <div class="inline-block border-x border-b px-5 py-3.5 min-w-[200px]" style="border-color: var(--border);">
+          <div class="font-mono text-[9.5px] tracking-[0.15em] uppercase mb-1" style="color: var(--subtle);">
+            LAST UPDATED
+          </div>
+          <div class="text-xs sm:text-[13px] font-medium">
+            15 Dec 2026
+          </div>
+        </div>
+      </div>
+
+      <!-- 2-Column Content + Sticky TOC -->
+      <div class="grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_240px] gap-12 lg:gap-16 items-start">
+        <article class="max-w-[64ch] text-[15px] sm:text-[15.5px] leading-[1.78]" style="color: var(--muted);">
+          <section id="overview" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Privacy Policy
+            </h2>
+            <p class="mb-4">
+              This Privacy Policy explains how <strong style="color: var(--ink);">Feodi Iswha Widi</strong> (&ldquo;Feodi&rdquo;, &ldquo;peodyepod&rdquo;, &ldquo;I&rdquo;, or &ldquo;me&rdquo;) collects, uses, and protects personal data in connection with <a href="/" class="inline-link">peodyepod.my.id</a> (&ldquo;this website&rdquo;).
+            </p>
+            <p>
+              It applies to anyone who visits this website or contacts me through it. By using this website, you acknowledge the practices described below.
+            </p>
+          </section>
+
+          <section id="data-collect" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              What Data I Collect
+            </h2>
+            <h3 class="text-base font-semibold mb-2" style="color: var(--ink);">
+              Data You Provide Voluntarily
+            </h3>
+            <p>
+              When you reach out via email (<a href="mailto:contact@peodyepod.my.id" class="inline-link">contact@peodyepod.my.id</a>) or linked social channels, you may provide:
+            </p>
+            <ul class="legal-list">
+              <li>your name or handle;</li>
+              <li>your email address;</li>
+              <li>any project details or information you choose to include in your message.</li>
+            </ul>
+            <p class="mb-6">
+              I only receive what you actively send. I do not collect any additional personal data beyond what you provide.
+            </p>
+
+            <h3 class="text-base font-semibold mb-2" style="color: var(--ink);">
+              Data Collected Automatically
+            </h3>
+            <p>
+              Because this website runs as a static site behind edge infrastructure, standard server access metadata may be recorded automatically when you load a page, including:
+            </p>
+            <ul class="legal-list">
+              <li>your IP address;</li>
+              <li>browser type, device category, and operating system;</li>
+              <li>requested URLs and timestamps;</li>
+              <li>referring URL.</li>
+            </ul>
+            <p>
+              This technical telemetry is processed at the infrastructure level solely for security mitigation, DDoS protection, and uptime diagnostics.
+            </p>
+          </section>
+
+          <section id="infrastructure" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Third-Party Infrastructure
+            </h2>
+            <p>
+              This website relies on three external providers to deliver content reliably:
+            </p>
+            <ul class="legal-list">
+              <li><strong style="color: var(--ink);">GitHub Pages:</strong> Hosts the static HTML, CSS, and JavaScript files of this website.</li>
+              <li><strong style="color: var(--ink);">Cloudflare:</strong> Provides DNS resolution, SSL/TLS encryption, and edge caching.</li>
+              <li><strong style="color: var(--ink);">Google Fonts:</strong> Serves web typography (<em>Plus Jakarta Sans</em>, <em>IBM Plex Mono</em>, and <em>Chakra Petch</em>). Loading fonts sends a standard request to Google&rsquo;s servers, which can observe your IP address and browser user-agent.</li>
+            </ul>
+            <p>
+              No analytics scripts or advertising identifiers are loaded from these providers.
+            </p>
+          </section>
+
+          <section id="not-collected" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              What I Do Not Collect
+            </h2>
+            <p>
+              This website does not use:
+            </p>
+            <ul class="legal-list">
+              <li>cookies of any kind;</li>
+              <li>tracking pixels or web beacons;</li>
+              <li>third-party analytics services (such as Google Analytics);</li>
+              <li>advertising networks or retargeting tools;</li>
+              <li>browser fingerprinting or behavioral profiling technologies.</li>
+            </ul>
+            <p>
+              Your browser&rsquo;s <code class="font-mono text-xs px-1.5 py-0.5 border" style="border-color: var(--border); color: var(--ink);">localStorage</code> is used strictly to remember your <strong style="color: var(--ink);">DARK</strong> or <strong style="color: var(--ink);">LIGHT</strong> display theme preference across visits. This setting remains locally on your device and is never transmitted to any server.
+            </p>
+          </section>
+
+          <section id="use-retention" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              How I Use &amp; Retain Your Data
+            </h2>
+            <p class="mb-4">
+              Information you send via email is used solely to reply to your inquiry or continue a technical or professional discussion you initiated. I never sell, rent, or use your data for marketing lists, profiling, or automated decision-making.
+            </p>
+            <p>
+              Email correspondence is retained only as long as necessary to manage our communication and is deleted afterward. Edge access logs are retained temporarily according to GitHub Pages&rsquo; and Cloudflare&rsquo;s standard security practices. While reasonable measures are taken to protect communications, no internet transmission is 100% immune to risk.
+            </p>
+          </section>
+
+          <section id="rights-law" class="scroll-mt-24 mb-10">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Your Rights &amp; Governing Law
+            </h2>
+            <p class="mb-4">
+              This Privacy Policy is governed by the laws of the Republic of Indonesia, including <strong style="color: var(--ink);">Law No. 27 of 2022 on Personal Data Protection</strong> (<em>Undang-Undang Perlindungan Data Pribadi</em> / UU PDP).
+            </p>
+            <p>
+              Under applicable law, you have the right to access, correct, or request the deletion of personal data you have shared with me, as well as withdraw consent at any time by contacting me directly.
+            </p>
+          </section>
+
+          <section id="contact" class="scroll-mt-24">
+            <h2 class="text-lg sm:text-xl font-bold tracking-tight mb-3" style="color: var(--ink);">
+              Contact
+            </h2>
+            <p class="mb-2">
+              For questions or requests regarding this Privacy Policy or how your data is handled:
+            </p>
+            <p>
+              <a href="mailto:contact@peodyepod.my.id" class="inline-link">contact@peodyepod.my.id</a><br />
+              <span>Pati, Indonesia</span>
+            </p>
+          </section>
+        </article>
+
+        <aside aria-label="Page navigation" class="lg:sticky lg:top-24 font-mono text-[10.5px] tracking-[0.06em]">
+          <div class="uppercase tracking-[0.15em] mb-3" style="color: var(--subtle);">
+            ON THIS PAGE
+          </div>
+          <ul class="space-y-1 mb-7">
+              <li><a href="#overview" class="toc-link block py-1 leading-snug">Privacy Policy</a></li>
+              <li><a href="#data-collect" class="toc-link block py-1 leading-snug">What Data I Collect</a></li>
+              <li><a href="#infrastructure" class="toc-link block py-1 leading-snug">Third-Party Infrastructure</a></li>
+              <li><a href="#not-collected" class="toc-link block py-1 leading-snug">What I Do Not Collect</a></li>
+              <li><a href="#use-retention" class="toc-link block py-1 leading-snug">How I Use & Retain Your Data</a></li>
+              <li><a href="#rights-law" class="toc-link block py-1 leading-snug">Your Rights & Governing Law</a></li>
+              <li><a href="#contact" class="toc-link block py-1 leading-snug">Contact</a></li>
+          </ul>
+
+          <div class="border-t pt-5" style="border-color: var(--border);">
+            <div class="uppercase tracking-[0.15em] mb-2.5" style="color: var(--subtle);">
+              ALSO HERE
+            </div>
+            <div class="space-y-1 uppercase tracking-[0.12em]">
+              <a href="/disclaimer" class="flex items-center justify-between py-1.5 hover:text-[#B44CE8] transition-colors" style="color: var(--muted);">
+                <span>DISCLAIMER</span>
+                <span aria-hidden="true">→</span>
+              </a>
+              <a href="/tos" class="flex items-center justify-between py-1.5 hover:text-[#B44CE8] transition-colors" style="color: var(--muted);">
+                <span>TOS</span>
+                <span aria-hidden="true">→</span>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </main>
+
+  <!-- MINIMALIST SINGLE-ROW FOOTER -->
+  <footer class="footer-bar">
+    <div class="max-w-[1440px] mx-auto px-6 sm:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] tracking-[0.14em] uppercase" style="color: var(--subtle);">
+      <div>
+        © 2026 FEODI ISWHA WIDI &nbsp;·&nbsp; PATI, ID &nbsp;·&nbsp; LOCAL TIME <span id="footerClock" class="tabular-nums">00:00:00 WIB</span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-5">
+        <a href="/disclaimer" class="hover:text-accent transition-colors">DISCLAIMER</a>
+        <a href="/privacy" class="text-accent transition-colors">PRIVACY</a>
+        <a href="/tos" class="hover:text-accent transition-colors">TOS</a>
+        <a href="/" class="hover:text-accent transition-colors">PEODYEPOD.MY.ID</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- COMMAND PALETTE SEARCH MODAL (100% IDENTIK DENGAN index.html & 404.html) -->
+  <div id="searchModal" role="dialog" aria-modal="true" aria-label="Command Palette Search" class="hidden fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] px-4 pt-16 sm:pt-20 flex items-start justify-center">
+    <div id="searchDialogBox" class="w-full max-w-[640px] bg-[#0C0E0D] text-[#F3F2EE] border border-white/[0.14] rounded-[3px] shadow-[0_24px_80px_rgba(0,0,0,0.85)] overflow-hidden">
+      <div class="flex items-center gap-3 px-4 py-3.5 border-b border-white/[0.12]">
+        <svg class="w-4 h-3 text-[#8A8C88] shrink-0" viewBox="0 0 18 10" fill="currentColor" aria-hidden="true">
+          <rect x="0" y="4" width="2" height="2"/><rect x="2" y="2" width="2" height="2"/><rect x="4" y="0" width="2" height="2"/>
+          <rect x="6" y="2" width="2" height="2"/><rect x="8" y="4" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/>
+          <rect x="12" y="8" width="2" height="2"/><rect x="14" y="6" width="2" height="2"/><rect x="16" y="4" width="2" height="2"/>
+        </svg>
+
+        <input
+          id="searchInput"
+          type="text"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Search work, logbook, pages and actions"
+          class="w-full bg-transparent text-sm text-[#F3F2EE] placeholder-[#686966] focus:outline-none"
+        />
+
+        <button id="closeSearchBtn" type="button" aria-label="Tutup pencarian" class="font-mono text-[10px] tracking-wider lowercase text-[#8A8C88] hover:text-[#F3F2EE] px-2 py-0.5 border border-white/[0.14] rounded-[2px] bg-white/[0.03] transition-colors cursor-pointer shrink-0">
+          esc
+        </button>
+      </div>
+
+      <div id="searchResults" class="max-h-[380px] overflow-y-auto py-1.5"></div>
+
+      <div class="px-4 py-2.5 border-t border-white/[0.12] bg-[#090A09] flex items-center justify-between gap-3 font-mono text-[10px] tracking-widest uppercase text-[#686966]">
+        <div class="flex flex-wrap items-center gap-3.5">
+          <span class="inline-flex items-center gap-1">
+            <kbd class="px-1.5 py-0.5 rounded-[2px] border border-white/[0.14] bg-white/[0.03] text-[#9C9E9A]">↑</kbd>
+            <kbd class="px-1.5 py-0.5 rounded-[2px] border border-white/[0.14] bg-white/[0.03] text-[#9C9E9A]">↓</kbd>
+            <span class="ml-0.5">MOVE</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <kbd class="px-1.5 py-0.5 rounded-[2px] border border-white/[0.14] bg-white/[0.03] text-[#9C9E9A]">↵</kbd>
+            <span class="ml-0.5">OPEN</span>
+          </span>
+          <span class="inline-flex items-center gap-1">
+            <kbd class="px-1.5 py-0.5 rounded-[2px] border border-white/[0.14] bg-white/[0.03] text-[#9C9E9A]">ESC</kbd>
+            <span class="ml-0.5">CLOSE</span>
+          </span>
+        </div>
+        <span id="searchCountBadge" class="text-[#8A8C88] tabular-nums">0 ITEMS</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- TECHNICAL DETAIL & READER MODAL (untuk membuka proyek/logbook langsung dari Search) -->
+  <div id="detailModal" role="dialog" aria-modal="true" aria-labelledby="detailTitle" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="w-full max-w-xl bg-[#141615] text-[#F3F2EE] border border-[#232523] rounded-xl shadow-2xl p-6 sm:p-8 max-h-[88vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-4 border-b border-[#232523] pb-4">
+        <div>
+          <p id="detailEyebrow" class="font-mono text-[11px] tracking-widest uppercase text-accent">BUILD SPEC</p>
+          <h3 id="detailTitle" class="text-2xl font-bold tracking-tight mt-1">Title</h3>
+        </div>
+        <button id="closeDetailBtn" type="button" class="font-mono text-xs text-[#8A8C88] hover:text-white px-2.5 py-1 border border-[#232523] rounded cursor-pointer">
+          CLOSE [ESC]
+        </button>
+      </div>
+
+      <div id="detailBody" class="mt-5 space-y-4 text-sm text-[#D4D3CE] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- QUICK MESSAGE MODAL (untuk membuka Telegram QSO langsung dari Search) -->
+  <div id="messageModal" role="dialog" aria-modal="true" aria-label="Send a Message" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-sm p-4 flex items-center justify-center">
+    <div class="w-full max-w-md bg-[#141615] text-[#F3F2EE] border border-[#232523] rounded-xl shadow-2xl p-6 sm:p-7">
+      <div class="flex items-center justify-between border-b border-[#232523] pb-4">
+        <div>
+          <p class="font-mono text-[10px] tracking-widest uppercase text-accent">DIRECT QSO / MESSAGE</p>
+          <h3 class="text-xl font-bold mt-0.5">Ping @peodyepod</h3>
+        </div>
+        <button id="closeMessageBtn" type="button" class="font-mono text-xs text-[#8A8C88] hover:text-white px-2 py-1 border border-[#232523] rounded cursor-pointer">ESC</button>
+      </div>
+
+      <form id="quickMessageForm" class="mt-5 space-y-3.5">
+        <div>
+          <label for="msgName" class="block font-mono text-[10px] uppercase text-[#8A8C88] mb-1">NAMA / CALLSIGN</label>
+          <input id="msgName" type="text" required placeholder="Contoh: Budi / YD2XXX" class="w-full rounded-lg bg-[#0D0E0D] border border-[#232523] px-3.5 py-2.5 text-sm text-[#F3F2EE] focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="msgTopic" class="block font-mono text-[10px] uppercase text-[#8A8C88] mb-1">TOPIK</label>
+          <input id="msgTopic" type="text" required placeholder="Satelit LAPAN-IO86, UV-K5, atau Web Collab" class="w-full rounded-lg bg-[#0D0E0D] border border-[#232523] px-3.5 py-2.5 text-sm text-[#F3F2EE] focus:outline-none focus:border-accent" />
+        </div>
+        <div>
+          <label for="msgBody" class="block font-mono text-[10px] uppercase text-[#8A8C88] mb-1">PESAN</label>
+          <textarea id="msgBody" rows="3" required placeholder="Tulis pesan Anda di sini..." class="w-full rounded-lg bg-[#0D0E0D] border border-[#232523] px-3.5 py-2.5 text-sm text-[#F3F2EE] focus:outline-none focus:border-accent"></textarea>
+        </div>
+
+        <div class="pt-2 flex items-center justify-between gap-3">
+          <button type="submit" class="btn-accent w-full py-2.5 text-xs sm:text-sm cursor-pointer">
+            Kirim via Telegram (@peodyepod) ↗
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Muat modul asli dari repository jika tersedia + fallback inline mandiri -->
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/config.js"></script>
+  <script>
+    // Fallback mandiri jika dibuka terpisah tanpa folder assets/js/
+    window.Site = window.Site || (function () {
+      const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+      function esc(value) {
+        return String(value).replace(/[&<>"']/g, ch => (
+          { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+        ));
+      }
+      return {
+        state: { signalKey: 'uhf' },
+        esc,
+        prefersReducedMotion: () => reducedMotionQuery.matches
+      };
+    })();
+
+    window.SITE_CONFIG = typeof SITE_CONFIG !== 'undefined' ? SITE_CONFIG : {
+      profile: {
+        name: 'Feodi Iswha Widi',
+        handle: '@peodyepod',
+        domain: 'peodyepod.my.id',
+        qth: 'Pati, Indonesia',
+        gridSquare: 'OI53',
+        university: 'Universitas Muhammadiyah Surakarta',
+        major: 'Teknik Informatika',
+        telegramHandle: 'peodyepod'
+      },
+      fieldProjects: [
+        {
+          id: 'repeater',
+          title: 'Emergency VHF/UHF Repeater',
+          subtitle: 'Portable duplex relay station engineered for rapid off-grid communications.',
+          tag: 'REPEATER.PEODYEPOD.MY.ID ↗',
+          freq: '145.000 / 435.000 MHz',
+          specs: [
+            'Arsitektur cross-band & duplex VHF/UHF portabel untuk skenario komunikasi darurat.',
+            'Antarmuka kontrol RX-to-TX (COR/VOX) dengan proteksi time-out timer (TOT).',
+            'Catu daya baterai DC lapangan untuk operasi mandiri tanpa listrik PLN.'
+          ]
+        },
+        {
+          id: 'digital-lab',
+          title: 'Digital Voice & Packet Lab',
+          subtitle: 'APRS position beaconing, Project 25 (P25), and TETRA digital signal decoding.',
+          tag: 'DIGITAL.PEODYEPOD.MY.ID ↗',
+          freq: '144.390 / 412.020 MHz',
+          specs: [
+            'Dekode paket posisi APRS AX.25 1200 baud menggunakan audio baseband transceiver.',
+            'Analisis struktur frame digital APCO P25 dan modulasi TDMA TETRA.',
+            'Integrasi jalur audio HT ke perangkat lunak pemrosesan sinyal digital.'
+          ]
+        },
+        {
+          id: 'flowerpot',
+          title: 'VHF/UHF Flowerpot Antenna',
+          subtitle: 'Coaxial collinear Flowerpot antenna built from RG-58 coax for low-SWR portable ops.',
+          tag: 'ANTENNA.PEODYEPOD.MY.ID ↗',
+          freq: '144.000 — 435.000 MHz',
+          specs: [
+            'Konstruksi antena omnidirectional berbahan kabel coaxial RG-58 dan choke balun lilit.',
+            'Perhitungan faktor kecepatan (velocity factor) dielektrik untuk resonansi presisi.',
+            'Ringan, tahan cuaca di dalam pipa PVC, dan mudah dibawa saat kegiatan lapangan.'
+          ]
+        },
+        {
+          id: 'spectrum-fm',
+          title: 'FM Transmitter & Spectrum Monitor',
+          subtitle: 'RF modulation fundamentals, harmonics filtering, and wide-band frequency monitoring.',
+          tag: 'SPECTRUM.PEODYEPOD.MY.ID ↗',
+          freq: '88.000 — 470.000 MHz',
+          specs: [
+            'Pemahaman blok osilator, buffer, dan penguat daya pada pemancar radio FM.',
+            'Monitoring spektrum frekuensi secara real-time untuk analisis lebar pita dan deviasi.',
+            'Identifikasi karakteristik sinyal analog maupun digital di pita VHF dan UHF.'
+          ]
+        },
+        {
+          id: 'sat-sstv',
+          title: 'LAPAN-IO86 & SSTV Decode',
+          subtitle: 'Orbital pass tracking and slow-scan television image decoding using HT + directional Yagi.',
+          tag: 'SAT.PEODYEPOD.MY.ID ↗',
+          freq: '145.825 MHz Downlink',
+          specs: [
+            'Pelacakan jadwal lintasan satelit LAPAN-A2 / ORARI (IO-86) di atas koordinat Surakarta.',
+            'Pengarahan antena Yagi secara manual mengikuti perubahan sudut elevasi dan azimut.',
+            'Dekode sinyal audio downlink menjadi gambar SSTV secara langsung.'
+          ]
+        },
+        {
+          id: 'acars-rx',
+          title: 'ACARS Live Airband RX',
+          subtitle: 'Direct VHF reception and live decoding of aircraft telemetry & position messages.',
+          tag: 'ACARS.PEODYEPOD.MY.ID ↗',
+          freq: '131.550 / 131.725 MHz',
+          specs: [
+            'Penerimaan sinyal data VHF airband pesawat komersial yang melintas di udara.',
+            'Dekode frame pesan ACARS termasuk nomor penerbangan, ketinggian, dan laporan posisi.',
+            'Pencatatan log telemetri penerbangan secara real-time.'
+          ]
+        }
+      ],
+      labs: [
+        {
+          id: 'lab-uvk5',
+          category: 'FIRMWARE · MOD',
+          year: '2026',
+          title: 'UV-K5 Firmware Matrix',
+          summary: 'Perbandingan fitur F4HWN, IJV Radio, dan Dondji untuk spectrum analyzer & S-meter.',
+          details: 'Dokumentasi prosedur backup EEPROM kalibrasi bawaan Quansheng UV-K5 sebelum melakukan flashing firmware open-source F4HWN, IJV Radio, maupun Dondji agar sensitivitas penerima tetap terjaga.'
+        },
+        {
+          id: 'lab-calc',
+          category: 'ANTENNA · TOOL',
+          year: '2026',
+          title: 'Yagi & Flowerpot Calc',
+          summary: 'Kalkulator panjang elemen antena Flowerpot coaxial dan Yagi directional VHF/UHF.',
+          details: 'Perhitungan cepat panjang radiator atas, sleeve bawah, jumlah lilitan choke balun RG-58 untuk antena Flowerpot, serta jarak antar elemen reflektor-driven-director pada antena Yagi.'
+        },
+        {
+          id: 'lab-domain',
+          category: 'INFRASTRUCTURE · WEB',
+          year: '2026',
+          title: 'peodyepod.my.id',
+          summary: 'Arsitektur hosting statis tanpa bloat di GitHub Pages dengan DNS & SSL Cloudflare.',
+          details: 'Website personal Feodi Iswha Widi yang dirancang dengan zero-framework bloat, tipografi editorial, dan rendering Canvas 60fps.'
+        }
+      ],
+      logbook: [
+        {
+          id: 'log-io86',
+          date: '11 DEC 2026',
+          title: 'Menangkap Citra SSTV dari Satelit LAPAN-IO86 dengan HT & Antena Yagi',
+          summary: 'Catatan lapangan menghitung sudut elevasi lintasan, mengatasi efek Doppler, dan mendekode audio SSTV secara bersih.',
+          readTime: '4 MIN READ',
+          content: [
+            'Mendengarkan dan mendekode transmisi dari satelit radio amatir seperti LAPAN-IO86 membutuhkan persiapan waktu lintasan (AOS hingga LOS) yang presisi serta antena pengarah yang tepat.',
+            'Dengan menggabungkan Handheld Transceiver (HT) dan antena Yagi VHF/UHF buatan sendiri di QTH Pati (OI53), arah polarisasi antena dapat diputar mengikuti rotasi satelit di orbit rendah (LEO) untuk meminimalkan fading sinyal.',
+            'Audio downlink kemudian dialirkan ke dekoder SSTV sehingga garis demi garis citra dari luar angkasa tersusun utuh tanpa kehilangan sinkronisasi.'
+          ]
+        },
+        {
+          id: 'log-uvk5',
+          date: '28 NOV 2026',
+          title: 'Eksplorasi Firmware Open-Source Quansheng UV-K5: F4HWN, IJV Radio & Dondji',
+          summary: 'Membuka potensi tersembunyi transceiver terjangkau dengan spectrum analyzer real-time dan pengaturan modulasi presisi.',
+          readTime: '5 MIN READ',
+          content: [
+            'Quansheng UV-K5 menjadi platform eksperimen populer di kalangan pegiat radio amatir karena arsitektur mikrokontrolernya mendukung pembaruan firmware kustom.',
+            'Langkah paling krusial sebelum melakukan flashing adalah mencadangkan file kalibrasi EEPROM bawaan pabrik. Setelah aman, firmware seperti F4HWN, IJV Radio, dan Dondji menghadirkan tampilan spektrum real-time, S-meter yang jauh lebih akurat, serta fleksibilitas mode penerimaan.'
+          ]
+        },
+        {
+          id: 'log-flowerpot',
+          date: '14 NOV 2026',
+          title: 'Merakit Antena Flowerpot VHF/UHF Darurat dari Kabel Coaxial RG-58',
+          summary: 'Solusi antena omnidirectional ringan, murah, dan ber-SWR rendah untuk stasiun lapangan maupun repeater darurat.',
+          readTime: '3 MIN READ',
+          content: [
+            'Antena Flowerpot (coaxial dipole dengan RF choke) sangat andal untuk operasi darurat VHF/UHF karena tidak membutuhkan radial tambahan dan dapat dimasukkan ke dalam pipa PVC.',
+            'Kunci keberhasilannya terletak pada pemotongan bagian konduktor tengah, pengupasan lapisan luar sesuai velocity factor kabel RG-58, serta pembuatan lilitan choke yang mencegah arus balik RF pada jalur feedline.'
+          ]
+        }
+      ],
+      socials: [
+        { name: 'INSTAGRAM', handle: '@peodyepod', url: 'https://instagram.com/peodyepod',
+          palette: { title: 'Instagram', tag: '@PEODYEPOD · RADIO LOG', keywords: 'instagram social ig foto' } },
+        { name: 'THREADS', handle: '@peodyepod', url: 'https://threads.net/@peodyepod',
+          palette: { title: 'Threads', tag: '@PEODYEPOD · NOTES', keywords: 'threads social meta' } },
+        { name: 'TELEGRAM', handle: '@peodyepod', url: 'https://t.me/peodyepod' },
+        { name: 'X', handle: '@peodyepod', url: 'https://x.com/peodyepod',
+          palette: { title: 'X / Twitter', tag: '@PEODYEPOD · FEED', keywords: 'x twitter social' } },
+        { name: 'FACEBOOK', handle: '@peodyepod', url: 'https://facebook.com/peodyepod',
+          palette: { title: 'Facebook', tag: '@PEODYEPOD · PROFILE', keywords: 'facebook fb social' } },
+        { name: 'SPOTIFY', handle: '@peodyepod', url: 'https://open.spotify.com/user/peodyepod',
+          palette: { title: 'Spotify', tag: '@PEODYEPOD · PLAYLISTS', keywords: 'spotify music audio' } }
+      ],
+      commandPalette: {
+        actions: [
+          { title: 'Tune RF Telemetry Console', tag: 'INTERACTIVE · VHF/UHF/SAT', keywords: 'console waterfall sstv acars aprs p25 tetra frequency radio', action: { type: 'goto', target: '/#signals' } },
+          { title: 'Message on Telegram', tag: '@PEODYEPOD · DIRECT', keywords: 'telegram chat contact qso message', external: true, action: { type: 'message' } }
+        ],
+        pages: [
+          { title: 'Home', tag: 'FEODI ISWHA WIDI · SPLIT HERO', keywords: 'home top hero peodyepod', action: { type: 'goto', target: '/' } },
+          { title: 'Work · Field Builds', tag: 'REPEATER · ANTENNA · DIGITAL', keywords: 'work projects field builds hardware', action: { type: 'goto', target: '/#work' } },
+          { title: 'Lab · Firmware & Tools', tag: 'UV-K5 · YAGI & FLOWERPOT CALC', keywords: 'lab experiments firmware matrix', action: { type: 'goto', target: '/#labs' } },
+          { title: 'Logbook', tag: 'FIELD NOTES & OBSERVATIONS', keywords: 'logbook writing articles notes', action: { type: 'goto', target: '/#logbook' } },
+          { title: 'About & Specs', tag: 'INFORMATICS UMS · PATI (OI53)', keywords: 'about biodata ums pati surakarta mahasiswa', action: { type: 'goto', target: '/#about' } }
+        ],
+        projects: [
+          { title: 'Quansheng UV-K5 Firmware Mod', tag: 'F4HWN · IJV · DONDJI', keywords: 'quansheng uvk5 uv-k5 firmware mod open source eeprom', action: { type: 'log', id: 'log-uvk5' } },
+          { title: 'LAPAN-IO86 & SSTV Decode', tag: '145.825 MHZ · YAGI', keywords: 'lapan io86 satellite sstv yagi robot36 downlink', action: { type: 'build', id: 'sat-sstv' } },
+          { title: 'ACARS RX Aircraft Telemetry', tag: '131.550 MHZ · VHF', keywords: 'acars aircraft pesawat telemetry airband rx', action: { type: 'build', id: 'acars-rx' } },
+          { title: 'APRS · P25 · TETRA Digital', tag: 'PACKET & DIGITAL VOICE', keywords: 'aprs p25 tetra digital voice packet ax25', action: { type: 'build', id: 'digital-lab' } },
+          { title: 'Emergency Repeater & Flowerpot', tag: 'VHF/UHF · FIELD ANTENNA', keywords: 'repeater darurat emergency flowerpot antenna rg58', action: { type: 'build', id: 'flowerpot' } },
+          { title: 'FM Transmitter & Spectrum Monitor', tag: '88–470 MHZ · RF ANALYSIS', keywords: 'fm transmitter pemancar spectrum monitoring frekuensi', action: { type: 'build', id: 'spectrum-fm' } }
+        ]
+      }
+    };
+  </script>
+
+  <script>
+    // Scroll-Scrubbing Typewriter Wordmark Animation
+    (function initScrollBrandWordmark() {
+      const brandWordWrap = document.getElementById('navBrandWordWrap');
+      const brandTextEl = document.getElementById('navBrandText');
+      const brandCursorEl = document.getElementById('navBrandCursor');
+      if (!brandWordWrap || !brandTextEl || !brandCursorEl) return;
+
+      const FULL_WORD = 'peodyepod';
+      const TOTAL_LEN = FULL_WORD.length;
+      const START_SCROLL = 4;
+      const END_SCROLL = 160;
+      const STEP_MS = 22;
+      const IDLE_DELAY_MS = 140;
+
+      let currentLen = TOTAL_LEN;
+      let targetLen = TOTAL_LEN;
+      let stepTimer = null;
+      let idleTimer = null;
+      let virtualScrollY = 0;
+
+      function setCursorTyping(isTyping) {
+        brandCursorEl.classList.remove('is-idle', 'is-typing', 'is-hidden');
+        brandCursorEl.classList.add(isTyping ? 'is-typing' : 'is-idle');
+      }
+
+      function scheduleIdle() {
+        if (idleTimer) clearTimeout(idleTimer);
+        idleTimer = setTimeout(() => {
+          setCursorTyping(false);
+        }, IDLE_DELAY_MS);
+      }
+
+      function renderCharCount(len, isMoving) {
+        brandTextEl.textContent = FULL_WORD.slice(0, len);
+        brandWordWrap.style.marginLeft = '0.625rem';
+
+        if (isMoving) {
+          setCursorTyping(true);
+          scheduleIdle();
+        }
+      }
+
+      function stepTowardTarget() {
+        if (stepTimer) return;
+        stepTimer = setInterval(() => {
+          if (currentLen === targetLen) {
+            clearInterval(stepTimer);
+            stepTimer = null;
+            scheduleIdle();
+            return;
+          }
+          currentLen += currentLen < targetLen ? 1 : -1;
+          renderCharCount(currentLen, true);
+        }, STEP_MS);
+      }
+
+      function syncFromScrollPosition(scrollPos, instant = false) {
+        const clamped = Math.max(START_SCROLL, Math.min(END_SCROLL, scrollPos));
+        const progress = (clamped - START_SCROLL) / (END_SCROLL - START_SCROLL);
+        const nextTarget = Math.round((1 - progress) * TOTAL_LEN);
+
+        if (instant) {
+          currentLen = nextTarget;
+          targetLen = nextTarget;
+          renderCharCount(currentLen, false);
+          return;
+        }
+
+        if (nextTarget !== targetLen) {
+          targetLen = nextTarget;
+          stepTowardTarget();
+        }
+      }
+
+      const initialY = window.scrollY || window.pageYOffset || 0;
+      syncFromScrollPosition(initialY, true);
+
+      window.addEventListener('scroll', () => {
+        const y = window.scrollY || window.pageYOffset || 0;
+        syncFromScrollPosition(y, false);
+      }, { passive: true });
+
+      let touchStartY = 0;
+      window.addEventListener('wheel', (e) => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 8) {
+          virtualScrollY = Math.max(0, Math.min(END_SCROLL, virtualScrollY + e.deltaY * 0.45));
+          syncFromScrollPosition(virtualScrollY, false);
+        }
+      }, { passive: true });
+
+      window.addEventListener('touchstart', (e) => {
+        if (e.touches && e.touches[0]) touchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      window.addEventListener('touchmove', (e) => {
+        const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+        if (maxScroll <= 8 && e.touches && e.touches[0]) {
+          const dy = touchStartY - e.touches[0].clientY;
+          touchStartY = e.touches[0].clientY;
+          virtualScrollY = Math.max(0, Math.min(END_SCROLL, virtualScrollY + dy * 0.8));
+          syncFromScrollPosition(virtualScrollY, false);
+        }
+      }, { passive: true });
+    })();
+
+    // 1. Live WIB Clock
+    (function initClock() {
+      const formatter = new Intl.DateTimeFormat('en-GB', {
+        timeZone: 'Asia/Jakarta',
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false
+      });
+      const navClock = document.getElementById('navClock');
+      const footerClock = document.getElementById('footerClock');
+
+      function update() {
+        const timeStr = formatter.format(new Date());
+        if (navClock) navClock.textContent = timeStr.slice(0, 5);
+        if (footerClock) footerClock.textContent = `${timeStr} WIB`;
+      }
+      update();
+      setInterval(update, 1000);
+    })();
+
+    // 2. Dark / Light Segmented Theme Switcher
+    const themeCtrl = (function initTheme() {
+      const html = document.documentElement;
+      const themeBtns = Array.from(document.querySelectorAll('[data-theme-choice]'));
+      const KEYS = ['peodyepod_theme', 'peodyepod_404_theme'];
+
+      function applyTheme(t) {
+        const mode = t === 'light' ? 'light' : 'dark';
+        html.setAttribute('data-theme', mode);
+
+        themeBtns.forEach((btn) => {
+          const isActive = btn.getAttribute('data-theme-choice') === mode;
+          if (isActive) {
+            btn.className = 'theme-btn px-2 py-1 font-semibold bg-accent text-white transition-colors cursor-pointer';
+            btn.setAttribute('aria-pressed', 'true');
+          } else {
+            btn.className = 'theme-btn px-2 py-1 text-[#8E9590] hover:text-[#F3F0E8] transition-colors cursor-pointer';
+            btn.setAttribute('aria-pressed', 'false');
+          }
+        });
+
+        for (const k of KEYS) {
+          try { localStorage.setItem(k, mode); } catch (e) {}
+        }
+      }
+
+      let initial = 'dark';
+      for (const k of KEYS) {
+        try {
+          const saved = localStorage.getItem(k);
+          if (saved === 'light' || saved === 'dark') {
+            initial = saved;
+            break;
+          }
+        } catch (e) {}
+      }
+      applyTheme(initial);
+
+      themeBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const choice = btn.getAttribute('data-theme-choice');
+          if (choice) applyTheme(choice);
+        });
+      });
+
+      return {
+        getTheme: () => html.getAttribute('data-theme') || 'dark',
+        setTheme: applyTheme
+      };
+    })();
+
+    // 2b. Command Palette Search & Modals (100% sama persis dengan ui.js & 404.html)
+    (function initUI() {
+      const { esc } = Site;
+      const cfg = window.SITE_CONFIG;
+
+      const FOCUSABLE = 'a[href], button:not([disabled]), input, textarea, select, [tabindex]:not([tabindex="-1"])';
+      const modals = [];
+
+      function createModal(el, initialFocusSelector) {
+        let opener = null;
+        const modal = {
+          el,
+          isOpen: () => !el.classList.contains('hidden'),
+          open() {
+            opener = document.activeElement;
+            el.classList.remove('hidden');
+            document.body.classList.add('modal-open');
+            const target = (initialFocusSelector && el.querySelector(initialFocusSelector)) || el.querySelector(FOCUSABLE);
+            setTimeout(() => target && target.focus(), 20);
+          },
+          close() {
+            if (!modal.isOpen()) return;
+            el.classList.add('hidden');
+            if (!modals.some(m => m.isOpen())) document.body.classList.remove('modal-open');
+            if (opener && typeof opener.focus === 'function' && document.contains(opener)) opener.focus();
+          }
+        };
+
+        el.addEventListener('click', (e) => { if (e.target === el) modal.close(); });
+        el.addEventListener('keydown', (e) => {
+          if (e.key !== 'Tab') return;
+          const items = [...el.querySelectorAll(FOCUSABLE)].filter(n => n.offsetParent !== null);
+          if (items.length === 0) return;
+          const first = items[0];
+          const last = items[items.length - 1];
+          if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+          else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+        });
+
+        modals.push(modal);
+        return modal;
+      }
+
+      const detail = createModal(document.getElementById('detailModal'), '#closeDetailBtn');
+      const message = createModal(document.getElementById('messageModal'), '#msgName');
+      const search = createModal(document.getElementById('searchModal'), '#searchInput');
+
+      document.getElementById('closeDetailBtn').addEventListener('click', detail.close);
+      document.getElementById('closeMessageBtn').addEventListener('click', message.close);
+      document.getElementById('closeSearchBtn').addEventListener('click', search.close);
+
+      const detailEyebrow = document.getElementById('detailEyebrow');
+      const detailTitle = document.getElementById('detailTitle');
+      const detailBody = document.getElementById('detailBody');
+
+      function openBuildModal(id) {
+        const item = cfg.fieldProjects.find(p => p.id === id);
+        if (!item) return;
+        detailEyebrow.textContent = `FIELD BUILD · ${item.freq}`;
+        detailTitle.textContent = item.title;
+        detailBody.innerHTML = `
+          <p class="text-[#F3F2EE] font-medium">${esc(item.subtitle)}</p>
+          <div class="border border-[#232523] rounded-lg p-4 bg-[#0D0E0D] space-y-2.5">
+            <p class="font-mono text-[10px] tracking-widest uppercase text-accent">TECHNICAL SPECIFICATIONS</p>
+            <ul class="space-y-2 text-xs sm:text-sm text-[#D4D3CE]">
+              ${item.specs.map(s => `<li class="flex items-start gap-2.5"><span class="text-accent">•</span><span>${esc(s)}</span></li>`).join('')}
+            </ul>
+          </div>
+        `;
+        detail.open();
+      }
+
+      function openLabModal(id) {
+        const lab = cfg.labs.find(l => l.id === id);
+        if (!lab) return;
+        detailEyebrow.textContent = `${lab.category} · ${lab.year}`;
+        detailTitle.textContent = lab.title;
+        detailBody.innerHTML = `
+          <p class="text-[#F3F2EE] font-medium">${esc(lab.summary)}</p>
+          <p class="text-[#8A8C88]">${esc(lab.details)}</p>
+        `;
+        detail.open();
+      }
+
+      function openLogModal(id) {
+        const entry = cfg.logbook.find(e => e.id === id);
+        if (!entry) return;
+        detailEyebrow.textContent = `${entry.date} · ${entry.readTime}`;
+        detailTitle.textContent = entry.title;
+        detailBody.innerHTML = entry.content.map(p => `<p>${esc(p)}</p>`).join('');
+        detail.open();
+      }
+
+      document.getElementById('quickMessageForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('msgName').value.trim();
+        const topic = document.getElementById('msgTopic').value.trim();
+        const body = document.getElementById('msgBody').value.trim();
+        const text = encodeURIComponent(`Halo ${cfg.profile.handle},\nDari: ${name}\nTopik: ${topic}\n\n${body}`);
+        window.open(`https://t.me/${cfg.profile.telegramHandle}?text=${text}`, '_blank', 'noopener,noreferrer');
+        message.close();
+        e.target.reset();
+      });
+
+      const searchInput = document.getElementById('searchInput');
+      const searchResults = document.getElementById('searchResults');
+      const searchCountBadge = document.getElementById('searchCountBadge');
+
+      function navigateFromPage(target) {
+        if (!target) return;
+        if (target === '#top' || target === '/') {
+          window.location.href = '/';
+        } else if (target.startsWith('#')) {
+          window.location.href = '/' + target;
+        } else {
+          window.location.href = target;
+        }
+      }
+
+      const ACTION_HANDLERS = {
+        goto: (a) => navigateFromPage(a.target),
+        build: (a) => openBuildModal(a.id),
+        lab: (a) => openLabModal(a.id),
+        log: (a) => openLogModal(a.id),
+        message: () => message.open(),
+        link: (a) => window.open(a.url, '_blank', 'noopener,noreferrer')
+      };
+
+      const socialItems = cfg.socials
+        .filter(s => s.palette)
+        .map(s => ({ ...s.palette, external: true, action: { type: 'link', url: s.url } }));
+
+      const catalog = [
+        ...cfg.commandPalette.actions.map(i => ({ ...i, category: 'ACTIONS' })),
+        ...socialItems.map(i => ({ ...i, category: 'ACTIONS' })),
+        ...cfg.commandPalette.pages.map(i => ({ ...i, category: 'PAGES' })),
+        ...cfg.commandPalette.projects.map(i => ({ ...i, category: 'RF PROJECTS & LOGBOOK' }))
+      ];
+      const CATEGORY_ORDER = ['ACTIONS', 'PAGES', 'RF PROJECTS & LOGBOOK'];
+
+      let filtered = [];
+      let activeIndex = 0;
+
+      const glyphFor = (item, selected) => (selected ? '↵' : item.external ? '↗' : '→');
+      const glyphClass = (selected) => `font-mono text-xs shrink-0 ${selected ? 'text-accent' : 'text-[#686966]'}`;
+
+      function renderResults(query = '') {
+        const q = query.toLowerCase().trim();
+        filtered = catalog.filter(item =>
+          item.title.toLowerCase().includes(q) ||
+          item.tag.toLowerCase().includes(q) ||
+          item.category.toLowerCase().includes(q) ||
+          item.keywords.toLowerCase().includes(q)
+        );
+
+        if (activeIndex >= filtered.length) activeIndex = Math.max(0, filtered.length - 1);
+        searchCountBadge.textContent = `${filtered.length} ITEMS`;
+
+        if (filtered.length === 0) {
+          searchResults.innerHTML = `
+            <div class="px-4 py-8 text-center font-mono text-xs text-[#686966]">
+              NO RESULTS FOUND FOR "${esc(query)}"
+            </div>`;
+          return;
+        }
+
+        let html = '';
+        CATEGORY_ORDER.forEach(cat => {
+          const entries = filtered
+            .map((item, idx) => ({ item, idx }))
+            .filter(e => e.item.category === cat);
+          if (entries.length === 0) return;
+
+          html += `<div class="px-4 pt-3 pb-1.5 font-mono text-[10px] tracking-[0.14em] uppercase text-[#686966]">${esc(cat)}</div>`;
+          entries.forEach(({ item, idx }) => {
+            const selected = idx === activeIndex;
+            html += `
+              <button type="button" data-palette-idx="${idx}"
+                      class="palette-row w-full px-4 py-2.5 flex items-center justify-between gap-4 text-left transition-colors cursor-pointer ${selected ? 'bg-white/[0.06]' : 'hover:bg-white/[0.04]'}">
+                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-0.5 min-w-0">
+                  <span class="text-[14px] font-semibold text-[#F3F2EE] truncate">${esc(item.title)}</span>
+                  <span class="font-mono text-[10px] tracking-[0.1em] uppercase text-[#686966] truncate">${esc(item.tag)}</span>
+                </div>
+                <span data-glyph class="${glyphClass(selected)}" aria-hidden="true">${glyphFor(item, selected)}</span>
+              </button>`;
+          });
+        });
+        searchResults.innerHTML = html;
+      }
+
+      function updateSelection() {
+        searchResults.querySelectorAll('.palette-row').forEach(row => {
+          const idx = Number(row.dataset.paletteIdx);
+          const selected = idx === activeIndex;
+          const glyph = row.querySelector('[data-glyph]');
+
+          row.classList.toggle('bg-white/[0.06]', selected);
+          row.classList.toggle('hover:bg-white/[0.04]', !selected);
+          if (glyph) {
+            glyph.textContent = glyphFor(filtered[idx], selected);
+            glyph.className = glyphClass(selected);
+          }
+          if (selected) row.scrollIntoView({ block: 'nearest' });
+        });
+      }
+
+      function executeItem(idx) {
+        const chosen = filtered[idx];
+        if (!chosen) return;
+        search.close();
+        const handler = ACTION_HANDLERS[chosen.action.type];
+        if (handler) handler(chosen.action);
+      }
+
+      searchResults.addEventListener('mouseover', (e) => {
+        const row = e.target.closest('.palette-row');
+        if (!row) return;
+        const idx = Number(row.dataset.paletteIdx);
+        if (idx !== activeIndex) { activeIndex = idx; updateSelection(); }
+      });
+      searchResults.addEventListener('click', (e) => {
+        const row = e.target.closest('.palette-row');
+        if (row) executeItem(Number(row.dataset.paletteIdx));
+      });
+
+      function openSearch() {
+        searchInput.value = '';
+        activeIndex = 0;
+        renderResults('');
+        search.open();
+      }
+
+      document.getElementById('openSearchBtn').addEventListener('click', openSearch);
+
+      searchInput.addEventListener('input', (e) => {
+        activeIndex = 0;
+        renderResults(e.target.value);
+      });
+
+      searchInput.addEventListener('keydown', (e) => {
+        if (filtered.length === 0) return;
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          activeIndex = (activeIndex + 1) % filtered.length;
+          updateSelection();
+        } else if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          activeIndex = (activeIndex - 1 + filtered.length) % filtered.length;
+          updateSelection();
+        } else if (e.key === 'Enter') {
+          e.preventDefault();
+          executeItem(activeIndex);
+        }
+      });
+
+      window.addEventListener('keydown', (e) => {
+        const tag = document.activeElement && document.activeElement.tagName;
+        const typing = tag === 'INPUT' || tag === 'TEXTAREA';
+
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+          e.preventDefault();
+          search.isOpen() ? search.close() : openSearch();
+        } else if (e.key === '/' && !typing && !search.isOpen()) {
+          e.preventDefault();
+          openSearch();
+        } else if (e.key === 'Escape') {
+          modals.forEach(m => m.close());
+        }
+      });
+    })();
+
+    // 3. Scroll-Spy for "ON THIS PAGE" Sidebar
+    (function initTocSpy() {
+      const links = Array.from(document.querySelectorAll('.toc-link'));
+      if (!links.length) return;
+
+      const sections = links
+        .map(link => {
+          const id = link.getAttribute('href')?.slice(1);
+          const el = id ? document.getElementById(id) : null;
+          return el ? { link, el } : null;
+        })
+        .filter(Boolean);
+
+      function setActive(id) {
+        links.forEach(l => {
+          l.classList.toggle('is-active', l.getAttribute('href') === `#${id}`);
+        });
+      }
+
+      if (sections[0]) setActive(sections[0].el.id);
+
+      const observer = new IntersectionObserver(
+        entries => {
+          const visible = entries
+            .filter(e => e.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+          if (visible.length > 0) {
+            setActive(visible[0].target.id);
+          }
+        },
+        { rootMargin: '-18% 0px -68% 0px', threshold: 0 }
+      );
+
+      sections.forEach(s => observer.observe(s.el));
+    })();
+  </script>
+</body>
+</html>
