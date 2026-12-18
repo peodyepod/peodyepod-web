@@ -6,6 +6,7 @@
   <title>Feodi Iswha Widi — peodyepod</title>
   <meta name="description" content="Feodi Iswha Widi (@peodyepod) — Mahasiswa Teknik Informatika Universitas Muhammadiyah Surakarta &amp; Amateur Radio Enthusiast." />
   <meta name="theme-color" content="#0C0E0D" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
 
   <!-- Open Graph / sosial -->
   <meta property="og:type" content="website" />
@@ -42,14 +43,14 @@
     .footer-bar {
       width: 100%;
       background-color: #0D0E0D;
-      color: #686966;
+      color: #8E9590;
       border-top: 1px solid #232523;
       transition: background-color 0.35s ease, color 0.35s ease, border-color 0.25s ease;
     }
 
     html[data-theme-mode="light"] .footer-bar {
       background-color: var(--l-bg, #F5F4F0);
-      color: var(--l-muted, #686966);
+      color: #525451;
       border-top-color: var(--l-border, #DCDAD3);
     }
 
@@ -134,7 +135,7 @@
       border-top-color: var(--l-border, #DCDAD3);
     }
     html[data-theme-mode="light"] .ctx-item {
-      color: var(--l-muted, #686966);
+      color: #525451;
     }
     html[data-theme-mode="light"] .ctx-item:hover,
     html[data-theme-mode="light"] .ctx-item:focus-visible {
@@ -143,6 +144,12 @@
     }
     html[data-theme-mode="light"] .ctx-item.is-copied {
       color: var(--accent, #9D5CFF);
+    }
+
+    /* Jaga kontras WCAG AA tombol tema aktif meski kelas diubah lewat ui.js */
+    .theme-btn.bg-accent,
+    .theme-btn.bg-accent:hover {
+      color: #0D0E0D !important;
     }
   </style>
 </head>
@@ -157,21 +164,21 @@
 
   <!-- STICKY TELEMETRY NAVBAR -->
   <header class="sticky top-0 z-40 bg-[#0C0E0D] text-[#F3F0E8] border-b border-[#242826]">
-    <div class="max-w-[1440px] mx-auto px-4 sm:px-8 h-12 flex items-center justify-between gap-3">
-      <div class="flex items-center gap-6">
-        <a id="navBrandAnchor" href="#top" title="Klik untuk memutar ulang animasi intro" class="flex items-center text-[#F3F0E8] group transition-opacity duration-300">
+    <div class="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-12 flex items-center justify-between gap-2 sm:gap-3">
+      <div class="flex items-center gap-4 lg:gap-6 min-w-0">
+        <a id="navBrandAnchor" href="#top" title="Klik untuk memutar ulang animasi intro" class="flex items-center text-[#F3F0E8] group transition-opacity duration-300 shrink-0">
           <svg class="w-5 h-3.5 text-[#F3F0E8] group-hover:text-accent transition-colors shrink-0" viewBox="0 0 22 14" fill="currentColor" aria-hidden="true">
             <rect x="0" y="6" width="2" height="2"/><rect x="2" y="4" width="2" height="2"/><rect x="4" y="2" width="2" height="2"/>
             <rect x="6" y="2" width="2" height="2"/><rect x="8" y="4" width="2" height="2"/><rect x="10" y="6" width="2" height="2"/>
             <rect x="12" y="8" width="2" height="2"/><rect x="14" y="10" width="2" height="2"/><rect x="16" y="10" width="2" height="2"/>
             <rect x="18" y="8" width="2" height="2"/><rect x="20" y="6" width="2" height="2"/>
           </svg>
-          <span id="navBrandWordWrap" class="inline-flex items-center ml-2.5 overflow-hidden whitespace-nowrap font-bold tracking-tight text-sm sm:text-base text-[#F3F0E8]">
+          <span id="navBrandWordWrap" translate="no" class="inline-flex items-center ml-2 sm:ml-2.5 overflow-hidden whitespace-nowrap font-bold tracking-tight text-sm sm:text-[15px] lg:text-base text-[#F3F0E8]">
             <span id="navBrandText">peodyepod</span><span id="navBrandCursor" class="nav-block-cursor is-idle" aria-hidden="true"></span>
           </span>
         </a>
 
-        <nav aria-label="Primary Navigation" class="hidden md:flex items-center gap-5 font-mono text-[11px] tracking-widest uppercase text-[#9CA39E]">
+        <nav aria-label="Primary Navigation" translate="no" class="hidden md:flex items-center gap-3.5 lg:gap-5 font-mono text-[11px] tracking-widest uppercase text-[#9CA39E] whitespace-nowrap">
           <a href="#work" class="hover:text-[#F3F0E8] transition-colors">WORK</a>
           <a href="#labs" class="hover:text-[#F3F0E8] transition-colors">LAB</a>
           <a href="#logbook" class="hover:text-[#F3F0E8] transition-colors">LOGBOOK</a>
@@ -179,25 +186,77 @@
         </nav>
       </div>
 
-      <div class="flex items-center gap-2.5 sm:gap-4 font-mono text-[11px] tracking-wider uppercase">
-        <button id="openSearchBtn" type="button" class="inline-flex items-center gap-2 px-2.5 py-1 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors cursor-pointer" title="Search work, logbook, pages and actions (Press / or Ctrl+K)">
-          <span>SEARCH</span>
+      <div class="flex items-center gap-1.5 sm:gap-2.5 lg:gap-4 font-mono text-[11px] tracking-wider uppercase shrink-0">
+        <button id="openSearchBtn" type="button" translate="no" aria-label="Search work, logbook, pages and actions" class="inline-flex items-center justify-center gap-2 w-7 h-7 sm:w-auto sm:h-auto sm:px-2 lg:px-2.5 sm:py-1 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors cursor-pointer shrink-0" title="Search work, logbook, pages and actions (Press / or Ctrl+K)">
+          <svg class="w-3.5 h-3.5 sm:hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <line x1="16.5" y1="16.5" x2="21" y2="21" />
+          </svg>
+          <span class="hidden sm:inline">SEARCH</span>
         </button>
 
-        <span id="navClock" class="hidden sm:inline-block text-[#8E9590] tabular-nums">03:27</span>
+        <span id="navClock" translate="no" class="hidden lg:inline-block text-[#8E9590] tabular-nums">03:27</span>
 
-        <div role="group" aria-label="Theme Switcher" class="inline-flex items-center bg-[#151817] border border-[#2E3330] rounded-[3px] overflow-hidden text-[10px]">
-          <button type="button" data-mode="split" class="theme-btn px-2 py-1 font-semibold bg-accent text-white transition-colors cursor-pointer">SPLIT</button>
-          <button type="button" data-mode="dark" class="theme-btn px-2 py-1 text-[#8E9590] hover:text-[#F3F0E8] transition-colors cursor-pointer">DARK</button>
-          <button type="button" data-mode="light" class="theme-btn px-2 py-1 text-[#8E9590] hover:text-[#F3F0E8] transition-colors cursor-pointer">LIGHT</button>
+        <div role="group" aria-label="Theme Switcher" translate="no" class="inline-flex items-center bg-[#151817] border border-[#2E3330] rounded-[3px] overflow-hidden text-[10px]">
+          <button type="button" data-mode="split" class="theme-btn px-1.5 sm:px-2 py-1 font-semibold bg-accent text-[#0D0E0D] transition-colors cursor-pointer">SPLIT</button>
+          <button type="button" data-mode="dark" class="theme-btn px-1.5 sm:px-2 py-1 text-[#8E9590] hover:text-[#F3F0E8] transition-colors cursor-pointer">DARK</button>
+          <button type="button" data-mode="light" class="theme-btn px-1.5 sm:px-2 py-1 text-[#8E9590] hover:text-[#F3F0E8] transition-colors cursor-pointer">LIGHT</button>
         </div>
 
-        <a href="#contact" class="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors">
+        <a href="#contact" translate="no" class="hidden md:inline-flex items-center gap-1.5 px-2 lg:px-2.5 py-1 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors whitespace-nowrap">
           <span>GET IN TOUCH</span>
           <span aria-hidden="true">↗</span>
         </a>
+
+        <button
+          id="mobileMenuBtn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobileMenuPanel"
+          aria-label="Buka menu navigasi"
+          class="md:hidden inline-flex items-center justify-center w-7 h-7 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[#F3F0E8] hover:border-accent transition-colors cursor-pointer shrink-0"
+        >
+          <svg id="mobileMenuIconOpen" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7" />
+            <line x1="4" y1="12" x2="20" y2="12" />
+            <line x1="4" y1="17" x2="20" y2="17" />
+          </svg>
+          <svg id="mobileMenuIconClose" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
       </div>
     </div>
+
+    <!-- MOBILE NAVIGATION PANEL (< 768px) -->
+    <nav
+      id="mobileMenuPanel"
+      aria-label="Mobile Navigation"
+      translate="no"
+      class="hidden md:hidden border-t border-[#242826] bg-[#0C0E0D] px-4 py-2 font-mono text-[11px] tracking-widest uppercase text-[#9CA39E]"
+    >
+      <a href="#work" class="mobile-nav-link flex items-center justify-between py-2.5 border-b border-[#1A1D1B] hover:text-[#F3F0E8] transition-colors">
+        <span>WORK</span>
+        <span class="text-[#8E9590] text-[10px]">03</span>
+      </a>
+      <a href="#labs" class="mobile-nav-link flex items-center justify-between py-2.5 border-b border-[#1A1D1B] hover:text-[#F3F0E8] transition-colors">
+        <span>LAB</span>
+        <span class="text-[#8E9590] text-[10px]">04</span>
+      </a>
+      <a href="#logbook" class="mobile-nav-link flex items-center justify-between py-2.5 border-b border-[#1A1D1B] hover:text-[#F3F0E8] transition-colors">
+        <span>LOGBOOK</span>
+        <span class="text-[#8E9590] text-[10px]">05</span>
+      </a>
+      <a href="#about" class="mobile-nav-link flex items-center justify-between py-2.5 border-b border-[#1A1D1B] hover:text-[#F3F0E8] transition-colors">
+        <span>ABOUT</span>
+        <span class="text-[#8E9590] text-[10px]">INFO</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link mt-2 mb-1 inline-flex w-full items-center justify-between px-3 py-2.5 bg-[#151817] border border-[#2E3330] rounded-[3px] text-[10px] tracking-[0.12em] text-[#F3F0E8] hover:border-accent transition-colors">
+        <span>GET IN TOUCH</span>
+        <span aria-hidden="true">↗</span>
+      </a>
+    </nav>
   </header>
 
   <main id="top">
@@ -207,20 +266,20 @@
       <!-- LAYER 1 (BASE): LIGHT EDITORIAL CREAM (#F3F0E8) -->
       <div class="hero-layer-base hero-min-h flex flex-col justify-between">
         <div class="max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-8 sm:pt-12 pb-10">
-          <div class="hero-fade-stagger flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-widest uppercase text-[#686966] mb-7 sm:mb-10" style="transition-delay: 40ms;">
-            <div class="flex items-center gap-3">
+          <div class="hero-fade-stagger flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-widest uppercase text-[#555753] mb-7 sm:mb-10" style="transition-delay: 40ms;">
+            <div class="flex items-center gap-3" translate="no">
               <span class="w-1.5 h-1.5 rounded-full bg-[#111312]"></span>
               <span>PATI, INDONESIA</span>
-              <span class="opacity-50">UTC+7</span>
+              <span>UTC+7</span>
               <span class="hidden sm:inline opacity-50">•</span>
               <span class="hidden sm:inline">PEODYEPOD.MY.ID</span>
             </div>
-            <div class="split-readout px-2.5 py-1 rounded border border-[#DCDAD3] bg-[#EAE6DC] text-[#111312] text-[10px]">
+            <div translate="no" class="split-readout px-2.5 py-1 rounded border border-[#DCDAD3] bg-[#EAE6DC] text-[#111312] text-[10px]">
               LIGHT // 50% &nbsp;·&nbsp; DARK // 50%
             </div>
           </div>
 
-          <h1 class="display-hero text-[clamp(3.3rem,9.2vw,8.6rem)] text-[#111312]">
+          <h1 translate="no" class="display-hero text-[clamp(3.3rem,9.2vw,8.6rem)] text-[#111312]">
             <span class="line-mask"><span class="line-reveal-inner" style="transition-delay: 0ms;">Feodi Iswha</span></span>
             <span class="line-mask"><span class="line-reveal-inner" style="transition-delay: 110ms;">Widi<span class="text-accent">.</span></span></span>
           </h1>
@@ -235,16 +294,16 @@
         <div class="hero-fade-stagger max-w-[1440px] w-full mx-auto grid grid-cols-1 lg:grid-cols-2 border-t border-[#DCDAD3]" style="transition-delay: 340ms;">
           <div class="p-6 sm:p-10 lg:p-12 border-b lg:border-b-0 lg:border-r border-[#DCDAD3] flex flex-col justify-between bg-[#F3F0E8]">
             <div>
-              <p class="mono-label text-[11px] text-[#686966] mb-4">01 / RF &amp; ANTENNA LAB</p>
+              <p class="mono-label text-[11px] text-[#555753] mb-4">01 / RF &amp; ANTENNA LAB</p>
               <h2 class="display-section text-2xl sm:text-4xl max-w-md text-[#111312]">
-                Satelit LAPAN-IO86, SSTV Decode &amp; Antena.
+                Satelit <span translate="no">LAPAN-IO86</span>, <span translate="no">SSTV Decode</span> &amp; Antena.
               </h2>
               <p class="text-sm sm:text-base text-[#595B57] leading-relaxed mt-3.5 max-w-md">
-                Penerimaan lintasan satelit radio amatir dan dekode citra SSTV langsung menggunakan HT dengan antena pengarah Yagi serta antena Flowerpot VHF/UHF.
+                Penerimaan lintasan satelit radio amatir dan dekode citra <span translate="no">SSTV</span> langsung menggunakan <span translate="no">HT</span> dengan antena pengarah <span translate="no">Yagi</span> serta antena <span translate="no">Flowerpot VHF/UHF</span>.
               </p>
               <div class="mt-6 pt-4 border-t border-[#DCDAD3] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#111312]">
-                <span class="text-[#686966]">SETUP</span>
-                <span>LAPAN-IO86 · SSTV · YAGI · FLOWERPOT · REPEATER</span>
+                <span class="text-[#555753]">SETUP</span>
+                <span translate="no">LAPAN-IO86 · SSTV · YAGI · FLOWERPOT · REPEATER</span>
               </div>
             </div>
             <div class="mt-7 flex flex-wrap items-center gap-5">
@@ -252,7 +311,7 @@
                 <span>Buka Konsol RF</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <a href="#work" class="mono-label text-[11px] text-[#686966] hover:text-[#111312] transition-colors">
+              <a href="#work" class="mono-label text-[11px] text-[#555753] hover:text-[#111312] transition-colors">
                 GESER KURSOR UNTUK DARK LAB ↔
               </a>
             </div>
@@ -260,16 +319,16 @@
 
           <div class="p-6 sm:p-10 lg:p-12 flex flex-col justify-between bg-[#ECE8DF]">
             <div>
-              <p class="mono-label text-[11px] text-[#686966] mb-4">02 / FIRMWARE &amp; DIGITAL RX</p>
+              <p class="mono-label text-[11px] text-[#555753] mb-4">02 / FIRMWARE &amp; DIGITAL RX</p>
               <h2 class="display-section text-2xl sm:text-4xl max-w-md text-[#111312]">
-                Quansheng UV-K5 &amp; Mode Digital.
+                <span translate="no">Quansheng UV-K5</span> &amp; Mode Digital.
               </h2>
               <p class="text-sm sm:text-base text-[#595B57] leading-relaxed mt-3.5 max-w-md">
-                Modifikasi firmware F4HWN, IJV Radio, dan Dondji, pemrosesan sinyal APRS, P25, TETRA, serta penerimaan data pesawat ACARS RX.
+                Modifikasi firmware <span translate="no">F4HWN</span>, <span translate="no">IJV Radio</span>, dan <span translate="no">Dondji</span>, pemrosesan sinyal <span translate="no">APRS</span>, <span translate="no">P25</span>, <span translate="no">TETRA</span>, serta penerimaan data pesawat <span translate="no">ACARS RX</span>.
               </p>
               <div class="mt-6 pt-4 border-t border-[#DCDAD3] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#111312]">
-                <span class="text-[#686966]">MODES</span>
-                <span>F4HWN · IJV · DONDJI · APRS · P25 · TETRA · ACARS</span>
+                <span class="text-[#555753]">MODES</span>
+                <span translate="no">F4HWN · IJV · DONDJI · APRS · P25 · TETRA · ACARS</span>
               </div>
             </div>
             <div class="mt-7 flex flex-wrap items-center gap-5">
@@ -288,7 +347,7 @@
 
         <div class="relative z-10 max-w-[1440px] w-full mx-auto px-5 sm:px-10 pt-8 sm:pt-12 pb-10">
           <div class="hero-fade-stagger flex flex-wrap items-center justify-between gap-3 font-mono text-[11px] tracking-widest uppercase text-[#8A8C88] mb-7 sm:mb-10" style="transition-delay: 40ms;">
-            <div class="flex items-center gap-3">
+            <div class="flex items-center gap-3" translate="no">
               <span class="w-1.5 h-1.5 rounded-full bg-accent"></span>
               <span>QTH: PATI</span>
               <span class="opacity-50">·</span>
@@ -298,12 +357,12 @@
               <span class="hidden sm:inline opacity-50">•</span>
               <span class="hidden sm:inline text-[#F3F2EE]">@PEODYEPOD</span>
             </div>
-            <div class="split-readout px-2.5 py-1 rounded border border-[#232523] bg-[#141615] text-[#F3F2EE] text-[10px]">
+            <div translate="no" class="split-readout px-2.5 py-1 rounded border border-[#232523] bg-[#141615] text-[#F3F2EE] text-[10px]">
               LIGHT // 50% &nbsp;·&nbsp; DARK // 50%
             </div>
           </div>
 
-          <h2 aria-hidden="true" class="display-hero text-[clamp(3.3rem,9.2vw,8.6rem)] text-[#F3F2EE]">
+          <h2 aria-hidden="true" translate="no" class="display-hero text-[clamp(3.3rem,9.2vw,8.6rem)] text-[#F3F2EE]">
             <span class="line-mask"><span class="line-reveal-inner" style="transition-delay: 0ms;">Peodyepod</span></span>
             <span class="line-mask"><span class="line-reveal-inner" style="transition-delay: 110ms;">RF Lab<span class="text-accent">.</span></span></span>
           </h2>
@@ -320,14 +379,14 @@
             <div>
               <p class="mono-label text-[11px] text-[#8A8C88] mb-4">01 / RF &amp; ANTENNA LAB</p>
               <h3 class="display-section text-2xl sm:text-4xl max-w-md text-[#F3F2EE]">
-                Satelit LAPAN-IO86, SSTV Decode &amp; Antena.
+                Satelit <span translate="no">LAPAN-IO86</span>, <span translate="no">SSTV Decode</span> &amp; Antena.
               </h3>
               <p class="text-sm sm:text-base text-[#8A8C88] leading-relaxed mt-3.5 max-w-md">
-                Penerimaan lintasan satelit radio amatir dan dekode citra SSTV langsung menggunakan HT dengan antena pengarah Yagi serta antena Flowerpot VHF/UHF.
+                Penerimaan lintasan satelit radio amatir dan dekode citra <span translate="no">SSTV</span> langsung menggunakan <span translate="no">HT</span> dengan antena pengarah <span translate="no">Yagi</span> serta antena <span translate="no">Flowerpot VHF/UHF</span>.
               </p>
               <div class="mt-6 pt-4 border-t border-[#232523] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#F3F2EE]">
                 <span class="text-accent">SETUP</span>
-                <span>LAPAN-IO86 · SSTV · YAGI · FLOWERPOT · REPEATER</span>
+                <span translate="no">LAPAN-IO86 · SSTV · YAGI · FLOWERPOT · REPEATER</span>
               </div>
             </div>
             <div class="mt-7 flex flex-wrap items-center gap-5">
@@ -342,14 +401,14 @@
             <div>
               <p class="mono-label text-[11px] text-accent mb-4">02 / FIRMWARE &amp; DIGITAL RX</p>
               <h3 class="display-section text-2xl sm:text-4xl max-w-md text-[#F3F2EE]">
-                Quansheng UV-K5 &amp; Mode Digital.
+                <span translate="no">Quansheng UV-K5</span> &amp; Mode Digital.
               </h3>
               <p class="text-sm sm:text-base text-[#8A8C88] leading-relaxed mt-3.5 max-w-md">
-                Modifikasi firmware <span class="text-[#F3F2EE]">F4HWN, IJV Radio, Dondji</span>, pemrosesan sinyal <span class="text-[#F3F2EE]">APRS, P25, TETRA</span>, serta penerimaan data pesawat <span class="text-[#F3F2EE]">ACARS RX</span>.
+                Modifikasi firmware <span class="text-[#F3F2EE]" translate="no">F4HWN, IJV Radio, Dondji</span>, pemrosesan sinyal <span class="text-[#F3F2EE]" translate="no">APRS, P25, TETRA</span>, serta penerimaan data pesawat <span class="text-[#F3F2EE]" translate="no">ACARS RX</span>.
               </p>
               <div class="mt-6 pt-4 border-t border-[#232523] flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[11px] tracking-wider uppercase text-[#F3F2EE]">
                 <span class="text-accent">MODES</span>
-                <span>F4HWN · IJV · DONDJI · APRS · P25 · TETRA · ACARS</span>
+                <span translate="no">F4HWN · IJV · DONDJI · APRS · P25 · TETRA · ACARS</span>
               </div>
             </div>
             <div class="mt-7 flex flex-wrap items-center gap-5">
@@ -392,7 +451,7 @@
     <section id="workbench" class="surface-dark border-b border-hairline">
       <div class="w-full h-56 sm:h-72 lg:h-80 border-b border-hairline relative overflow-hidden bg-[#090A09]">
         <canvas id="topoWaveCanvas" aria-hidden="true" class="w-full h-full block"></canvas>
-        <div class="absolute bottom-3 right-4 font-mono text-[10px] tracking-widest uppercase text-[#8A8C88] bg-[#0D0E0D]/80 px-2.5 py-1 rounded border border-[#232523]">
+        <div translate="no" class="absolute bottom-3 right-4 font-mono text-[10px] tracking-widest uppercase text-[#8A8C88] bg-[#0D0E0D]/80 px-2.5 py-1 rounded border border-[#232523]">
           FFT WATERFALL · 144.000 — 438.000 MHZ
         </div>
       </div>
@@ -402,7 +461,7 @@
           <span class="text-accent font-semibold">01</span> &nbsp;—&nbsp; NOW OPERATING · 2026
         </p>
 
-        <h2 class="display-section text-4xl sm:text-6xl lg:text-7xl">
+        <h2 translate="no" class="display-section text-4xl sm:text-6xl lg:text-7xl">
           UV-K5 RF Workbench
         </h2>
         <p class="text-lg sm:text-2xl text-muted mt-2 font-normal">
@@ -429,7 +488,7 @@
         </div>
 
         <div class="mt-9 flex flex-wrap items-center gap-3.5">
-          <a href="https://peodyepod.my.id" target="_blank" rel="noopener noreferrer" class="btn-accent inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-mono">
+          <a href="https://peodyepod.my.id" target="_blank" rel="noopener noreferrer" translate="no" class="btn-accent inline-flex items-center gap-2 px-5 py-2.5 text-xs sm:text-sm font-mono">
             <span>peodyepod.my.id</span>
             <span aria-hidden="true">↗</span>
           </a>
@@ -462,17 +521,17 @@
         </div>
 
         <div class="card-panel border border-hairline rounded-xl overflow-hidden">
-          <div id="signalTabs" class="flex flex-wrap border-b border-hairline bg-black/[0.18]">
+          <div id="signalTabs" translate="no" class="flex flex-wrap border-b border-hairline bg-black/[0.18]">
           </div>
 
           <div class="grid grid-cols-1 lg:grid-cols-12">
             <div class="lg:col-span-7 p-5 sm:p-7 border-b lg:border-b-0 lg:border-r border-hairline flex flex-col justify-between gap-5">
               <div>
-                <div class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
+                <div translate="no" class="flex flex-wrap items-center justify-between gap-2 font-mono text-[11px] text-muted mb-3">
                   <span id="consoleModeTitle" class="text-accent font-semibold">MODE: UHF 70CM TELEMETRY · QTH PATI OI53</span>
                   <span id="consoleSignalMeta">FREQ: 433.920 MHz · SNR: +22.6 dB · ANT: FLOWERPOT / YAGI</span>
                 </div>
-                <pre id="consoleOutput" class="font-mono text-xs leading-relaxed p-4 rounded-lg bg-[#090A09] text-[#F3F2EE] border border-[#232523] overflow-x-auto whitespace-pre-wrap"></pre>
+                <pre id="consoleOutput" translate="no" class="font-mono text-xs leading-relaxed p-4 rounded-lg bg-[#090A09] text-[#F3F2EE] border border-[#232523] overflow-x-auto whitespace-pre-wrap"></pre>
               </div>
 
               <div>
@@ -485,14 +544,14 @@
             </div>
 
             <div class="lg:col-span-5 p-5 sm:p-7 flex flex-col items-center justify-between bg-black/[0.14]">
-              <div class="w-full flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted">
+              <div translate="no" class="w-full flex items-center justify-between font-mono text-[10px] tracking-widest uppercase text-muted">
                 <span>YAGI AZIMUTH / ORBITAL PLOT</span>
                 <span id="polarBearing" class="text-accent">AZ 214° · EL 48°</span>
               </div>
 
               <canvas id="polarCanvas" role="img" aria-label="Plot polar azimuth antena" class="w-full max-w-[280px] h-60 my-2 rounded-lg bg-[#090A09] border border-[#232523]"></canvas>
 
-              <div class="w-full flex items-center justify-between font-mono text-[10px] text-muted border-t border-hairline pt-3">
+              <div translate="no" class="w-full flex items-center justify-between font-mono text-[10px] text-muted border-t border-hairline pt-3">
                 <span>GRID: OI53 (PATI)</span>
                 <span>ANT: 5-EL YAGI VHF/UHF</span>
               </div>
@@ -504,7 +563,7 @@
           <div class="border-t border-hairline pt-6">
             <p class="mono-label text-[11px] text-muted mb-2">SATELLITE · SSTV · YAGI</p>
             <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
-              <button type="button" data-build="sat-sstv" class="hover:text-accent transition-colors text-left cursor-pointer">
+              <button type="button" data-build="sat-sstv" translate="no" class="hover:text-accent transition-colors text-left cursor-pointer">
                 LAPAN-IO86 &amp; SSTV RX →
               </button>
             </h3>
@@ -519,7 +578,7 @@
           <div class="border-t border-hairline pt-6">
             <p class="mono-label text-[11px] text-muted mb-2">AVIATION · AIRBAND RX</p>
             <h3 class="text-xl sm:text-2xl font-bold tracking-tight">
-              <button type="button" data-build="acars-rx" class="hover:text-accent transition-colors text-left cursor-pointer">
+              <button type="button" data-build="acars-rx" translate="no" class="hover:text-accent transition-colors text-left cursor-pointer">
                 ACARS Live Airband RX →
               </button>
             </h3>
@@ -559,7 +618,7 @@
               Mahasiswa Teknik Informatika di Universitas Muhammadiyah Surakarta dan pegiat radio amatir. Tertarik pada eksplorasi spektrum RF, firmware open-source transceiver, serta pengembangan perangkat lunak web.
             </p>
             <button type="button" data-open-message class="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[#111211] text-[#F5F4F0] hover:bg-accent hover:text-[#0D0E0D] text-xs sm:text-sm font-semibold transition-colors cursor-pointer">
-              <span>Ping @peodyepod</span>
+              <span translate="no">Ping @peodyepod</span>
               <span aria-hidden="true">→</span>
             </button>
           </div>
@@ -568,7 +627,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 border-b border-hairline">
               <div class="p-5 border-b sm:border-b-0 sm:border-r border-hairline">
                 <p class="mono-label text-[10px] text-muted mb-1.5">QTH</p>
-                <p class="text-sm font-semibold">Pati, ID (OI53 · UTC+7)</p>
+                <p translate="no" class="text-sm font-semibold">Pati, ID (OI53 · UTC+7)</p>
               </div>
               <div class="p-5 border-b sm:border-b-0 sm:border-r border-hairline">
                 <p class="mono-label text-[10px] text-muted mb-1.5">ACADEMIC</p>
@@ -576,13 +635,13 @@
               </div>
               <div class="p-5">
                 <p class="mono-label text-[10px] text-muted mb-1.5">HANDLE</p>
-                <p class="text-sm font-semibold font-mono">@peodyepod</p>
+                <p translate="no" class="text-sm font-semibold font-mono">@peodyepod</p>
               </div>
             </div>
 
             <div class="p-5">
               <p class="mono-label text-[10px] text-muted mb-2">CORE CAPABILITIES</p>
-              <p class="text-xs sm:text-sm leading-relaxed font-medium">
+              <p translate="no" class="text-xs sm:text-sm leading-relaxed font-medium">
                 Quansheng UV-K5 Mods (F4HWN, IJV Radio, Dondji) · Emergency VHF/UHF Repeater · APRS / P25 / TETRA · FM Transmitter · Flowerpot &amp; Yagi Antennas · ACARS RX · LAPAN-IO86 SSTV
               </p>
             </div>
@@ -651,7 +710,7 @@
                 <span aria-hidden="true">→</span>
               </button>
 
-              <button id="copyHandleBtn" type="button" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-hairline card-panel hover:border-accent font-mono text-xs transition-colors cursor-pointer">
+              <button id="copyHandleBtn" type="button" translate="no" class="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-hairline card-panel hover:border-accent font-mono text-xs transition-colors cursor-pointer">
                 <span>@peodyepod</span>
                 <span class="text-muted text-[10px]">COPY</span>
               </button>
@@ -669,12 +728,12 @@
 
   <!-- MINIMALIST SINGLE-ROW BOTTOM BAR (sesuai halaman 404) -->
   <div id="legalBottomBar" class="footer-bar" role="contentinfo" aria-label="Legal &amp; Local Time Bar">
-    <div class="max-w-[1440px] mx-auto px-6 sm:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] tracking-[0.14em] uppercase">
+    <div translate="no" class="max-w-[1440px] mx-auto px-6 sm:px-14 py-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[10px] tracking-[0.14em] uppercase">
       <div>
         © 2026 FEODI ISWHA WIDI &nbsp;·&nbsp; PATI, ID &nbsp;·&nbsp; LOCAL TIME <span id="footerClock" class="tabular-nums">00:00:00 WIB</span>
       </div>
 
-      <nav class="flex flex-wrap items-center gap-5" aria-label="Legal Navigation">
+      <nav translate="no" class="flex flex-wrap items-center gap-5" aria-label="Legal Navigation">
         <a href="/disclaimer" class="hover:text-accent transition-colors">DISCLAIMER</a>
         <a href="/privacy" class="hover:text-accent transition-colors">PRIVACY</a>
         <a href="/tos" class="hover:text-accent transition-colors">TOS</a>
@@ -684,7 +743,7 @@
   </div>
 
   <!-- CUSTOM RIGHT-CLICK CONTEXT MENU (sesuai halaman 404) -->
-  <div id="customContextMenu" role="menu" aria-hidden="true" class="ctx-menu hidden">
+  <div id="customContextMenu" role="menu" aria-hidden="true" translate="no" class="ctx-menu hidden">
     <div class="ctx-group">
       <button type="button" role="menuitem" data-ctx-action="copy-link" class="ctx-item">
         <span id="ctxCopyLabel">COPY LINK</span>
@@ -723,17 +782,17 @@
           autocomplete="off"
           spellcheck="false"
           placeholder="Search work, logbook, pages and actions"
-          class="w-full bg-transparent text-sm text-[#F3F2EE] placeholder-[#686966] focus:outline-none"
+          class="w-full bg-transparent text-sm text-[#F3F2EE] placeholder-[#8E9590] focus:outline-none"
         />
 
-        <button id="closeSearchBtn" type="button" aria-label="Tutup pencarian" class="font-mono text-[10px] tracking-wider lowercase text-[#8A8C88] hover:text-[#F3F2EE] px-2 py-0.5 border border-white/[0.14] rounded-[2px] bg-white/[0.03] transition-colors cursor-pointer shrink-0">
+        <button id="closeSearchBtn" type="button" translate="no" aria-label="Tutup pencarian" class="font-mono text-[10px] tracking-wider lowercase text-[#8A8C88] hover:text-[#F3F2EE] px-2 py-0.5 border border-white/[0.14] rounded-[2px] bg-white/[0.03] transition-colors cursor-pointer shrink-0">
           esc
         </button>
       </div>
 
       <div id="searchResults" class="max-h-[380px] overflow-y-auto py-1.5"></div>
 
-      <div class="px-4 py-2.5 border-t border-white/[0.12] bg-[#090A09] flex items-center justify-between gap-3 font-mono text-[10px] tracking-widest uppercase text-[#686966]">
+      <div translate="no" class="px-4 py-2.5 border-t border-white/[0.12] bg-[#090A09] flex items-center justify-between gap-3 font-mono text-[10px] tracking-widest uppercase text-[#8E9590]">
         <div class="flex flex-wrap items-center gap-3.5">
           <span class="inline-flex items-center gap-1">
             <kbd class="px-1.5 py-0.5 rounded-[2px] border border-white/[0.14] bg-white/[0.03] text-[#9C9E9A]">↑</kbd>
@@ -762,7 +821,7 @@
           <p id="detailEyebrow" class="font-mono text-[11px] tracking-widest uppercase text-accent">BUILD SPEC</p>
           <h3 id="detailTitle" class="text-2xl font-bold tracking-tight mt-1">Title</h3>
         </div>
-        <button id="closeDetailBtn" type="button" class="font-mono text-xs text-[#8A8C88] hover:text-white px-2.5 py-1 border border-[#232523] rounded cursor-pointer">
+        <button id="closeDetailBtn" type="button" translate="no" class="font-mono text-xs text-[#8A8C88] hover:text-white px-2.5 py-1 border border-[#232523] rounded cursor-pointer">
           CLOSE [ESC]
         </button>
       </div>
@@ -777,9 +836,9 @@
       <div class="flex items-center justify-between border-b border-[#232523] pb-4">
         <div>
           <p class="font-mono text-[10px] tracking-widest uppercase text-accent">DIRECT QSO / MESSAGE</p>
-          <h3 class="text-xl font-bold mt-0.5">Ping @peodyepod</h3>
+          <h3 translate="no" class="text-xl font-bold mt-0.5">Ping @peodyepod</h3>
         </div>
-        <button id="closeMessageBtn" type="button" class="font-mono text-xs text-[#8A8C88] hover:text-white px-2 py-1 border border-[#232523] rounded cursor-pointer">ESC</button>
+        <button id="closeMessageBtn" type="button" translate="no" class="font-mono text-xs text-[#8A8C88] hover:text-white px-2 py-1 border border-[#232523] rounded cursor-pointer">ESC</button>
       </div>
 
       <form id="quickMessageForm" class="mt-5 space-y-3.5">
@@ -935,6 +994,57 @@
           }
         } else if (action === 'email') {
           window.location.href = 'mailto:contact@peodyepod.my.id';
+        }
+      });
+    })();
+  </script>
+
+  <!-- Skrip tambahan: Mobile Navigation Drawer (< 768px) -->
+  <script>
+    (function initMobileMenu() {
+      const btn = document.getElementById('mobileMenuBtn');
+      const panel = document.getElementById('mobileMenuPanel');
+      const iconOpen = document.getElementById('mobileMenuIconOpen');
+      const iconClose = document.getElementById('mobileMenuIconClose');
+      const searchBtn = document.getElementById('openSearchBtn');
+      const header = btn && btn.closest('header');
+      if (!btn || !panel) return;
+
+      function setOpen(open) {
+        panel.classList.toggle('hidden', !open);
+        btn.setAttribute('aria-expanded', String(open));
+        btn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+        if (iconOpen) iconOpen.classList.toggle('hidden', open);
+        if (iconClose) iconClose.classList.toggle('hidden', !open);
+      }
+
+      btn.addEventListener('click', () => {
+        setOpen(panel.classList.contains('hidden'));
+      });
+
+      panel.querySelectorAll('.mobile-nav-link').forEach((link) => {
+        link.addEventListener('click', () => setOpen(false));
+      });
+
+      if (searchBtn) {
+        searchBtn.addEventListener('click', () => setOpen(false));
+      }
+
+      document.addEventListener('click', (e) => {
+        if (panel.classList.contains('hidden')) return;
+        if (header && !header.contains(e.target)) setOpen(false);
+      });
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !panel.classList.contains('hidden')) {
+          setOpen(false);
+          btn.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (window.innerWidth >= 768 && !panel.classList.contains('hidden')) {
+          setOpen(false);
         }
       });
     })();
